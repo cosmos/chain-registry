@@ -11,14 +11,14 @@
   "daemon_name": "uptickd",
   "node_home": "$HOME/.uptickd",
   "key_algos": [
-    "secp256k1"
+    "ethsecp256k1"
   ],
   "slip44": 60,
   "fees": {
     "fee_tokens": [
       {
         "denom": "auptick",
-        "fixed_min_gas_price": 13000000000,
+        "fixed_min_gas_price": 10000000000,
         "low_gas_price": 13000000000,
         "average_gas_price": 16000000000,
         "high_gas_price": 20000000000
@@ -34,32 +34,32 @@
   },
   "codebase": {
     "git_repo": "https://github.com/UptickNetwork/uptick",
-    "recommended_version": "v0.3.0",
+    "recommended_version": "v0.5.0",
     "compatible_versions": [
-      "v0.3.0"
+      "v0.5.0"
     ],
     "binaries": {
-      "linux/amd64": "https://raw.githubusercontent.com/UptickNetwork/uptick-mainnet/main/uptick_117-1/lib/uptickd-linux-amd64-v0.3.0.tar.gz?checksum=ceedede0f5016906fadc688cc69fb5c378832c661decba199bcb2a66507d0f76",
-      "linux/arm64": "https://raw.githubusercontent.com/UptickNetwork/uptick-mainnet/main/uptick_117-1/lib/uptickd-linux-arm64-v0.3.0.tar.gz?checksum=b11fae7b3633a4a050d8e8b3d4f12e54efdb29755d206e70b48e158f582cf0aa"
+      "linux/amd64": "https://github.com/UptickNetwork/uptick/releases/download/v0.5.0/uptick_0.5.0_linux_amd64.tar.gz?checksum=9b457946465290f2918303895129eb5455e7ee9c161e41395aec9dc6377686d4",
+      "linux/arm64": "https://github.com/UptickNetwork/uptick/releases/download/v0.5.0/uptick_0.5.0_linux_arm64.tar.gz?checksum=d5a4186760031f1d2609b3cee17cf14d5ef99224a8c2f8984505d79c771cc853"
     },
     "consensus": {
       "type": "cometbft",
-      "version": "v0.38.17"
+      "version": "v0.38.25"
     },
     "genesis": {
       "genesis_url": "https://raw.githubusercontent.com/UptickNetwork/uptick-mainnet/refs/heads/main/uptick_117-1/genesis.json"
     },
     "sdk": {
       "type": "cosmos",
-      "version": "v0.50.11"
+      "version": "v0.53.8"
     },
     "cosmwasm": {
-      "version": "v0.53.3",
+      "version": "v0.61.14",
       "enabled": true
     },
     "ibc": {
       "type": "go",
-      "version": "v8.7.0"
+      "version": "v10.5.0"
     }
   },
   "logo_URIs": {
@@ -68,16 +68,6 @@
   },
   "peers": {
     "seeds": [
-      {
-        "id": "e71bae28852a0b603f7360ec17fe91e7f065f324",
-        "address": "uptick-mainnet-seed.itrocket.net:35656",
-        "provider": "itrocket"
-      },
-      {
-        "id": "df949a46ae6529ae1e09b034b49716468d5cc7e9",
-        "address": "seeds.stakerhouse.com:10656",
-        "provider": "StakerHouse"
-      },
       {
         "id": "bddaa78825892bde04b5aa8f28b95a072a50eaf9",
         "address": "mainnet.seednode.citizenweb3.com:29656",
@@ -91,16 +81,6 @@
         "provider": "itrocket"
       },
       {
-        "id": "c65c6ecfb60635fc8a076b6f90fcd2607aceaa64",
-        "address": "uptick.peers.stavr.tech:3156",
-        "provider": "🔥STAVR🔥"
-      },
-      {
-        "id": "37604dc6535a2f1b91e38c35f77b5be4a93c35b2",
-        "address": "45.77.168.172:26656",
-        "provider": "[NODERS]TEAM"
-      },
-      {
         "id": "bddaa78825892bde04b5aa8f28b95a072a50eaf9",
         "address": "78.46.79.242:29656",
         "provider": "Citizen Web3"
@@ -110,12 +90,12 @@
   "apis": {
     "rpc": [
       {
-        "address": "https://rpc.uptick.nodestake.org",
-        "provider": "NodeStake"
+        "address": "https://rpc.uptick.network",
+        "provider": "Uptick"
       },
       {
-        "address": "http://uptick.rpc.m.stavr.tech:3157",
-        "provider": "🔥STAVR🔥"
+        "address": "https://rpc.uptick.nodestake.org",
+        "provider": "NodeStake"
       },
       {
         "address": "https://m-uptick.rpc.utsa.tech",
@@ -134,10 +114,6 @@
         "provider": "StakerHouse"
       },
       {
-        "address": "https://rpc-uptick.sr20de.xyz",
-        "provider": "Sr20de"
-      },
-      {
         "address": "https://uptick-rpc.noders.services",
         "provider": "[NODERS]TEAM"
       },
@@ -148,12 +124,12 @@
     ],
     "rest": [
       {
-        "address": "https://api.uptick.nodestake.org",
-        "provider": "NodeStake"
+        "address": "https://rest.uptick.network",
+        "provider": "Uptick"
       },
       {
-        "address": "https://uptick.api.m.stavr.tech",
-        "provider": "🔥STAVR🔥"
+        "address": "https://api.uptick.nodestake.org",
+        "provider": "NodeStake"
       },
       {
         "address": "https://m-uptick.api.utsa.tech",
@@ -172,10 +148,6 @@
         "provider": "StakerHouse"
       },
       {
-        "address": "https://api-uptick.sr20de.xyz",
-        "provider": "Sr20de"
-      },
-      {
         "address": "https://uptick-api.noders.services",
         "provider": "[NODERS]TEAM"
       },
@@ -186,16 +158,12 @@
     ],
     "grpc": [
       {
+        "address": "grpc.uptick.network:443",
+        "provider": "Uptick"
+      },
+      {
         "address": "https://grpc.uptick.nodestake.org",
         "provider": "NodeStake"
-      },
-      {
-        "address": "uptick.grpc.nodersteam.com:9211",
-        "provider": "[NODERS]TEAM"
-      },
-      {
-        "address": "uptick.grpc.m.stavr.tech:1901",
-        "provider": "🔥STAVR🔥"
       },
       {
         "address": "uptick-mainnet-grpc.itrocket.net:443",
@@ -210,19 +178,15 @@
         "provider": "StakerHouse"
       },
       {
-        "address": "https://grpc-uptick.sr20de.xyz",
-        "provider": "Sr20de"
-      },
-      {
-        "address": "uptick-grpc.noders.services:24090",
-        "provider": "[NODERS]TEAM"
-      },
-      {
         "address": "grpc.uptick.citizenweb3.com:443",
         "provider": "Citizen Web3"
       }
     ],
     "evm-http-jsonrpc": [
+      {
+        "address": "https://json-rpc.uptick.network",
+        "provider": "Uptick"
+      },
       {
         "address": "https://jsonrpc.uptick.nodestake.org",
         "provider": "NodeStake"
@@ -230,14 +194,6 @@
       {
         "address": "https://uptick.jsonrpc.liveraven.net",
         "provider": "LiveRaveN"
-      },
-      {
-        "address": "https://evm-uptick.sr20de.xyz",
-        "provider": "Sr20de"
-      },
-      {
-        "address": "https://uptick-jsonrpc.noders.services",
-        "provider": "[NODERS]TEAM"
       }
     ]
   },
