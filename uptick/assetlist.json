@@ -57,7 +57,7 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/injective/images/inj.svg"
         }
       ],
-      "type_asset": "sdk.coin",
+      "type_asset": "ics20",
       "traces": [
         {
           "type": "ibc",
@@ -100,7 +100,7 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
         }
       ],
-      "type_asset": "sdk.coin",
+      "type_asset": "ics20",
       "traces": [
         {
           "type": "ibc",
@@ -132,7 +132,6 @@
       "name": "Tether USD",
       "display": "usdt",
       "symbol": "USDT",
-      "coingecko_id": "tether",
       "logo_URIs": {
         "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdt.png",
         "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdt.svg"
@@ -143,13 +142,26 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdt.svg"
         }
       ],
-      "type_asset": "sdk.coin",
+      "type_asset": "ics20",
       "traces": [
+        {
+          "type": "ibc-bridge",
+          "counterparty": {
+            "chain_name": "ethereum",
+            "base_denom": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "channel_id": "channel-0"
+          },
+          "chain": {
+            "channel_id": "08-wasm-1369",
+            "path": "transfer/08-wasm-1369/0xdac17f958d2ee523a2206206994597c13d831ec7"
+          },
+          "provider": "Eureka"
+        },
         {
           "type": "ibc",
           "counterparty": {
             "chain_name": "cosmoshub",
-            "base_denom": "transfer/08-wasm-1369/0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "base_denom": "ibc/E7E51FFF94A8B55BE84CEB0345E5CAF0A5DAEB374C6806CE908098B8996C7782",
             "channel_id": "channel-1945"
           },
           "chain": {
@@ -186,7 +198,7 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/atom.svg"
         }
       ],
-      "type_asset": "sdk.coin",
+      "type_asset": "ics20",
       "traces": [
         {
           "type": "ibc",
