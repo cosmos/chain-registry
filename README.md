@@ -1,4 +1,4 @@
-# Chain Registry
+ # Chain Registry
 
 This repo contains a `chain.json`, `assetlist.json`, and `versions.json` for a number of cosmos-sdk based chains (and `assetlist.json` for non-cosmos chains).  A `chain.json` contains data that makes it easy to start running or interacting with a node.
 
