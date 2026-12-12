@@ -4,6 +4,7 @@
   "assets": [
     {
       "description": "The native sovereign currency and governance token of the LUXA Layer 1 blockchain.",
+      "extended_description": "LUXA Network (luxa-1) is an autonomous Cosmos SDK Layer-1 consensus protocol engineered for economic redistribution, sovereign self-custody via Spider Vault, and native IBC interoperability across the Interchain. Powered by deterministic halving and 0% inflation with a fixed maximum supply of 1,002,500,000 LUXA, the native coin secures the network through validator staking, pays transaction fees, and governs protocol upgrades and LDEX liquidity parameters.",
       "denom_units": [
         {
           "denom": "uluxa",
@@ -15,15 +16,17 @@
         }
       ],
       "base": "uluxa",
-      "name": "LUXA",
+      "name": "LUXA Network",
       "display": "LUXA",
       "symbol": "LUXA",
       "logo_URIs": {
-        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png"
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.svg"
       },
       "images": [
         {
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.svg",
           "theme": {
             "circle": true
           }
@@ -37,6 +40,7 @@
     },
     {
       "description": "The utility and energy token of the LUXA Network ecosystem.",
+      "extended_description": "LUXA Shard (SHARD) is the native utility, liquidity mining, and ecosystem rewards asset of the LUXA Network. Designed to complement the primary governance and staking coin LUXA, SHARD fuels decentralized liquidity pools on LDEX, cross-chain DeFi incentives, and zero-barrier participation across LUXA dApps.",
       "denom_units": [
         {
           "denom": "ushard",
@@ -56,11 +60,13 @@
       "display": "SHARD",
       "symbol": "SHARD",
       "logo_URIs": {
-        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.png"
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.svg"
       },
       "images": [
         {
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.svg",
           "theme": {
             "circle": true
           }
@@ -125,6 +131,59 @@
         }
       ],
       "coingecko_id": "usd-coin"
+    },
+    {
+      "description": "Secret Network native coin transferred via IBC from Secret Network to LUXA Network.",
+      "denom_units": [
+        {
+          "denom": "ibc/A358D7F19237777AF6D8AD0E0F53268F8B18AE8A53ED318095C14D6D7F3B2DB5",
+          "exponent": 0,
+          "aliases": [
+            "uscrt"
+          ]
+        },
+        {
+          "denom": "scrt",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/A358D7F19237777AF6D8AD0E0F53268F8B18AE8A53ED318095C14D6D7F3B2DB5",
+      "name": "Secret Network",
+      "display": "scrt",
+      "symbol": "SCRT",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "secretnetwork",
+            "base_denom": "uscrt",
+            "channel_id": "channel-256"
+          },
+          "chain": {
+            "channel_id": "channel-10",
+            "path": "transfer/channel-10/uscrt"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/scrt.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/scrt.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "secretnetwork",
+            "base_denom": "uscrt"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/scrt.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/scrt.svg",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "coingecko_id": "secret"
     }
   ]
 }
