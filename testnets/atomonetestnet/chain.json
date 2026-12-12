@@ -34,32 +34,30 @@
   },
   "codebase": {
     "git_repo": "https://github.com/atomone-hub/atomone",
-    "recommended_version": "v3.3.0",
+    "recommended_version": "v4.2.0-rc.2",
     "compatible_versions": [
-      "v3.0.1",
-      "v3.2.0",
-      "v3.3.0"
+      "v4.2.0-rc.2"
     ],
     "binaries": {
-      "linux/amd64": "https://github.com/atomone-hub/atomone/releases/download/v3.3.0/atomoned-v3.3.0-linux-amd64",
-      "linux/arm64": "https://github.com/atomone-hub/atomone/releases/download/v3.3.0/atomoned-v3.3.0-linux-arm64",
-      "darwin/amd64": "https://github.com/atomone-hub/atomone/releases/download/v3.3.0/atomoned-v3.3.0-darwin-amd64",
-      "darwin/arm64": "https://github.com/atomone-hub/atomone/releases/download/v3.3.0/atomoned-v3.3.0-darwin-arm64",
-      "windows/amd64": "https://github.com/atomone-hub/atomone/releases/download/v3.3.0/atomoned-v3.3.0-windows-amd64.exe",
-      "windows/arm64": "https://github.com/atomone-hub/atomone/releases/download/v3.3.0/atomoned-v3.3.0-windows-arm64.exe"
+      "linux/amd64": "https://github.com/atomone-hub/atomone/releases/download/v4.2.0-rc.2/atomoned-v4.2.0-rc.2-linux-amd64",
+      "linux/arm64": "https://github.com/atomone-hub/atomone/releases/download/v4.2.0-rc.2/atomoned-v4.2.0-rc.2-linux-arm64",
+      "darwin/amd64": "https://github.com/atomone-hub/atomone/releases/download/v4.2.0-rc.2/atomoned-v4.2.0-rc.2-darwin-amd64",
+      "darwin/arm64": "https://github.com/atomone-hub/atomone/releases/download/v4.2.0-rc.2/atomoned-v4.2.0-rc.2-darwin-arm64",
+      "windows/amd64": "https://github.com/atomone-hub/atomone/releases/download/v4.2.0-rc.2/atomoned-v4.2.0-rc.2-windows-amd64.exe",
+      "windows/arm64": "https://github.com/atomone-hub/atomone/releases/download/v4.2.0-rc.2/atomoned-v4.2.0-rc.2-windows-arm64.exe"
     },
     "genesis": {
       "genesis_url": "https://atomone.fra1.digitaloceanspaces.com/atomone-testnet-1/genesis.json"
     },
     "consensus": {
       "type": "cometbft",
-      "version": "v0.37.18"
+      "version": "v0.38.23"
     },
     "sdk": {
       "type": "cosmos",
-      "version": "v0.47.17"
+      "version": "v0.500.6"
     },
-    "tag": "v3.3.0"
+    "tag": "v4.2.0-rc.2"
   },
   "logo_URIs": {
     "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/atomone/images/atomone.png",
@@ -72,6 +70,11 @@
         "id": "6f6a3a908634b79b6fe7c4988efec2553f188234",
         "address": "atomone.test.seed.nodeshub.online:29956",
         "provider": "Nodes Hub"
+      },
+      {
+        "id": "9925b6c9cbd612af6b52685e9299996714a1473e",
+        "address": "atomone-testnet-seed.hazennetworksolutions.com:44666",
+        "provider": "Hazen Network Solutions"
       }
     ],
     "persistent_peers": [
@@ -86,6 +89,11 @@
       {
         "id": "9c2e0452539d913214048111afd4872ea2edd32f",
         "address": "65.108.206.118:61356"
+      },
+      {
+        "id": "1c4242d91a999194a41ee86cc31a0d2fd2847018",
+        "address": "atomone-testnet-peer.hazennetworksolutions.com:44656",
+        "provider": "Hazen Network Solutions"
       }
     ]
   },
@@ -110,6 +118,14 @@
       {
         "address": "https://atomone-testnet-rpc.cogwheel.zone",
         "provider": "Cogwheel ⚙️"
+      },
+      {
+        "address": "https://atomone-testnet-rpc.hazennetworksolutions.com",
+        "provider": "Hazen Network Solutions"
+      },
+      {
+        "address": "https://atomone-testnet-rpc.kynraze.com",
+        "provider": "Kynraze"
       }
     ],
     "rest": [
@@ -124,6 +140,14 @@
       {
         "address": "https://atomone-testnet-api.cogwheel.zone",
         "provider": "Cogwheel ⚙️"
+      },
+      {
+        "address": "https://atomone-testnet-api.hazennetworksolutions.com",
+        "provider": "Hazen Network Solutions"
+      },
+      {
+        "address": "https://atomone-testnet-api.kynraze.com",
+        "provider": "Kynraze"
       }
     ],
     "grpc": [
@@ -138,6 +162,14 @@
       {
         "address": "atomone-testnet-grpc.cogwheel.zone:443",
         "provider": "Cogwheel ⚙️"
+      },
+      {
+        "address": "atomone-testnet-grpc.hazennetworksolutions.com:443",
+        "provider": "Hazen Network Solutions"
+      },
+      {
+        "address": "https://atomone-testnet-grpc.kynraze.com",
+        "provider": "Kynraze"
       }
     ]
   },
@@ -171,12 +203,42 @@
       "url": "https://testnet.atomone.valopers.com/",
       "tx_page": "https://testnet.atomone.valopers.com/transactions/${txHash}",
       "account_page": "https://testnet.atomone.valopers.com/account/${accountAddress}"
+    },
+    {
+      "kind": "Kynraze Explorer",
+      "url": "https://explorer.kynraze.com/atomone-testnet",
+      "tx_page": "https://explorer.kynraze.com/atomone-testnet/tx/${txHash}",
+      "account_page": "https://explorer.kynraze.com/atomone-testnet/account/${accountAddress}",
+      "validator_page": "https://explorer.kynraze.com/atomone-testnet/validators/${validatorAddress}",
+      "proposal_page": "https://explorer.kynraze.com/atomone-testnet/gov/${proposalId}",
+      "block_page": "https://explorer.kynraze.com/atomone-testnet/blocks/${blockHeight}"
+    },
+    {
+      "kind": "Hazen Explorer",
+      "url": "https://explorer.hazennetworksolutions.com/atomone-testnet/",
+      "tx_page": "https://explorer.hazennetworksolutions.com/atomone-testnet/tx/?hash=${txHash}",
+      "account_page": "https://explorer.hazennetworksolutions.com/atomone-testnet/account/?address=${accountAddress}",
+      "validator_page": "https://explorer.hazennetworksolutions.com/atomone-testnet/validator/?address=${validatorAddress}",
+      "proposal_page": "https://explorer.hazennetworksolutions.com/atomone-testnet/proposal/?id=${proposalId}",
+      "block_page": "https://explorer.hazennetworksolutions.com/atomone-testnet/block/?height=${blockHeight}"
     }
   ],
   "images": [
     {
       "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/atomone/images/atomone.png",
       "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/atomone/images/atomone.svg"
+    }
+  ],
+  "snapshots": [
+    {
+      "url": "https://snapshot.kynraze.com/testnet/atomone/atomone_latest.tar.lz4",
+      "latest_url": "https://snapshot.kynraze.com/testnet/atomone/atomone_latest.tar.lz4",
+      "type": "pruned",
+      "db_backend": "goleveldb",
+      "frequency": "every 30m",
+      "compression": "lz4",
+      "checksum_available": true,
+      "provider": "Kynraze"
     }
   ]
 }

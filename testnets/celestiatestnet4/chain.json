@@ -190,13 +190,23 @@
     ]
   },
   "snapshots": [
-      {
-        "provider": "Crouton Digital",
-        "url": "https://storage.crouton.digital/testnet/celestia/snapshots/celestia_latest.tar.lz4",
-        "type": "pruned",
-        "compression": "lz4"
-      }
-    ],
+    {
+      "provider": "Crouton Digital",
+      "url": "https://storage.crouton.digital/testnet/celestia/snapshots/celestia_latest.tar.lz4",
+      "type": "pruned",
+      "compression": "lz4"
+    },
+    {
+      "url": "https://snapshot.kynraze.com/testnet/celestia/celestia_latest.tar.lz4",
+      "latest_url": "https://snapshot.kynraze.com/testnet/celestia/celestia_latest.tar.lz4",
+      "type": "pruned",
+      "db_backend": "pebbledb",
+      "frequency": "every 30m",
+      "compression": "lz4",
+      "checksum_available": true,
+      "provider": "Kynraze"
+    }
+  ],
   "explorers": [
     {
       "kind": "Valopers",
@@ -214,6 +224,24 @@
       "url": "https://explorer.crouton.digital/testnets/celestia/overview",
       "tx_page": "https://explorer.crouton.digital/testnets/celestia/transactions/${txHash}",
       "account_page": "https://explorer.crouton.digital/testnets/celestia/account/${accountAddress}"
+    },
+    {
+      "kind": "BitBasic",
+      "url": "https://bitbasic.com/celestia-mocha",
+      "tx_page": "https://bitbasic.com/celestia-mocha/tx/${txHash}",
+      "account_page": "https://bitbasic.com/celestia-mocha/accounts/${accountAddress}",
+      "validator_page": "https://bitbasic.com/celestia-mocha/validators/${validatorAddress}",
+      "proposal_page": "https://bitbasic.com/celestia-mocha/proposals/${proposalId}",
+      "block_page": "https://bitbasic.com/celestia-mocha/blocks/${blockHeight}"
+    },
+    {
+      "kind": "Kynraze Explorer",
+      "url": "https://explorer.kynraze.com/celestia-testnet",
+      "tx_page": "https://explorer.kynraze.com/celestia-testnet/tx/${txHash}",
+      "account_page": "https://explorer.kynraze.com/celestia-testnet/account/${accountAddress}",
+      "validator_page": "https://explorer.kynraze.com/celestia-testnet/validators/${validatorAddress}",
+      "proposal_page": "https://explorer.kynraze.com/celestia-testnet/gov/${proposalId}",
+      "block_page": "https://explorer.kynraze.com/celestia-testnet/blocks/${blockHeight}"
     }
   ]
 }
