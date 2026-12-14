@@ -2655,8 +2655,7 @@
       ],
       "logo_URIs": {
         "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra2/images/astro-cw20.svg"
-      },
-      "coingecko_id": "astroport-fi"
+      }
     },
     {
       "denom_units": [
@@ -6001,7 +6000,7 @@
       "base": "ibc/0BB9D8513E8E8E9AE6A9D211D9136E6DA42288DDE6CFAA453A150A4566054DC5",
       "name": "USDC (Noble)",
       "display": "usdc",
-      "symbol": "USDC",
+      "symbol": "USDC.n",
       "traces": [
         {
           "type": "ibc",
@@ -6033,6 +6032,59 @@
           }
         }
       ]
+    },
+    {
+      "description": "USD Coin issued natively on Injective by Circle",
+      "denom_units": [
+        {
+          "denom": "ibc/F52112392095A6D6D1B17EF1FE19BE0B39B2A79B8A2B2F55CD721FC7DBF5081F",
+          "exponent": 0,
+          "aliases": [
+            "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          ]
+        },
+        {
+          "denom": "usdc",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/F52112392095A6D6D1B17EF1FE19BE0B39B2A79B8A2B2F55CD721FC7DBF5081F",
+      "name": "Injective USDC",
+      "display": "usdc",
+      "symbol": "USDC.inj",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a",
+            "channel_id": "channel-497"
+          },
+          "chain": {
+            "channel_id": "channel-143",
+            "path": "transfer/channel-143/erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "coingecko_id": "usd-coin"
     },
     {
       "description": "An eco-friendly token for sustainable projects and green initiatives on Terra Luna Classic",
@@ -6158,6 +6210,36 @@
       "images": [
         {
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra/images/do.png"
+        }
+      ]
+    },
+    {
+      "description": "BLAME (#blamefrag) is a community memecoin on Terra Classic.",
+      "socials": {
+        "telegram": "https://t.me/blamefrag"
+      },
+      "type_asset": "cw20",
+      "address": "terra1j9tjp5terr8n209ng8ys68rfrs8x76lrycet5rsc55yultyh9gfqeaa4wq",
+      "denom_units": [
+        {
+          "denom": "cw20:terra1j9tjp5terr8n209ng8ys68rfrs8x76lrycet5rsc55yultyh9gfqeaa4wq",
+          "exponent": 0
+        },
+        {
+          "denom": "blame",
+          "exponent": 6
+        }
+      ],
+      "base": "cw20:terra1j9tjp5terr8n209ng8ys68rfrs8x76lrycet5rsc55yultyh9gfqeaa4wq",
+      "name": "#blamefrag",
+      "display": "blame",
+      "symbol": "BLAME",
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra/images/blame.png"
+      },
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra/images/blame.png"
         }
       ]
     }

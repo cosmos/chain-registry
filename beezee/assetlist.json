@@ -266,9 +266,9 @@
       ],
       "type_asset": "ics20",
       "base": "ibc/6490A7EAB61059BFC1CDDEB05917DD70BDF3A611654162A1A47DB930D40D8AF4",
-      "name": "USDC",
+      "name": "Noble USDC",
       "display": "usdc",
-      "symbol": "USDC",
+      "symbol": "USDC.n",
       "traces": [
         {
           "type": "ibc",
@@ -546,7 +546,8 @@
       }
     },
     {
-      "description": "PHMN from Osmosis",
+      "description": "(Deprecated) PHMN bridged via Osmosis from legacy to the Cosmos Hub.",
+      "deprecated": true,
       "denom_units": [
         {
           "denom": "ibc/12C0B8B561AFCFDA3C73DEE0F7F84AA2B860D48493C27E8E81A5D14724FAB08B",
@@ -565,7 +566,7 @@
       "base": "ibc/12C0B8B561AFCFDA3C73DEE0F7F84AA2B860D48493C27E8E81A5D14724FAB08B",
       "name": "POSTHUMAN",
       "display": "phmn",
-      "symbol": "PHMN",
+      "symbol": "PHMN.legacy",
       "traces": [
         {
           "type": "ibc",
@@ -597,8 +598,7 @@
       "socials": {
         "website": "https://posthuman.digital/",
         "x": "https://x.com/POSTHUMAN_DVS"
-      },
-      "coingecko_id": "posthuman"
+      }
     },
     {
       "description": "GEEGEE (GGE) on Cosmos is a community driven meme coin. Sharing knowledge and create visibility. How strong can we be? ☀️",
@@ -710,6 +710,239 @@
           }
         }
       ]
+    },
+    {
+      "description": "USD Coin issued natively on Injective by Circle",
+      "denom_units": [
+        {
+          "denom": "ibc/81DA528F4C5546208D1D50F84C2D0B388B45D37AA36FCA622A3CB2D8EF014838",
+          "exponent": 0,
+          "aliases": [
+            "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          ]
+        },
+        {
+          "denom": "usdc",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/81DA528F4C5546208D1D50F84C2D0B388B45D37AA36FCA622A3CB2D8EF014838",
+      "name": "Injective USDC",
+      "display": "usdc",
+      "symbol": "USDC.inj",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a",
+            "channel_id": "channel-496"
+          },
+          "chain": {
+            "channel_id": "channel-13",
+            "path": "transfer/channel-13/erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
+      },
+      "coingecko_id": "usd-coin"
+    },
+    {
+      "description": "The INJ token is the native governance token for the Injective chain.",
+      "denom_units": [
+        {
+          "denom": "ibc/9D0AC973BAFA293781F9A86B2911069DF9D8ECE86CDD884F0DE4889AF666B28A",
+          "exponent": 0,
+          "aliases": [
+            "inj"
+          ]
+        },
+        {
+          "denom": "INJ",
+          "exponent": 18
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/9D0AC973BAFA293781F9A86B2911069DF9D8ECE86CDD884F0DE4889AF666B28A",
+      "name": "Injective",
+      "display": "INJ",
+      "symbol": "INJ",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "injective",
+            "base_denom": "inj",
+            "channel_id": "channel-496"
+          },
+          "chain": {
+            "channel_id": "channel-13",
+            "path": "transfer/channel-13/inj"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "injective",
+            "base_denom": "inj"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/injective/images/inj.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/injective/images/inj.svg"
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/injective/images/inj.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/injective/images/inj.svg"
+      },
+      "coingecko_id": "injective-protocol"
+    },
+    {
+      "description": "The native staking and governance token of the Cosmos Hub.",
+      "denom_units": [
+        {
+          "denom": "ibc/5FEB332D2B121921C792F1A0DBF7C3163FF205337B4AFE6E14F69E8E49545F49",
+          "exponent": 0,
+          "aliases": [
+            "uatom"
+          ]
+        },
+        {
+          "denom": "atom",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/5FEB332D2B121921C792F1A0DBF7C3163FF205337B4AFE6E14F69E8E49545F49",
+      "name": "Cosmos Hub",
+      "display": "atom",
+      "symbol": "ATOM",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "cosmoshub",
+            "base_denom": "uatom",
+            "channel_id": "channel-1898"
+          },
+          "chain": {
+            "channel_id": "channel-11",
+            "path": "transfer/channel-11/uatom"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "cosmoshub",
+            "base_denom": "uatom"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/atom.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/atom.svg"
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/atom.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/atom.svg"
+      },
+      "coingecko_id": "cosmos"
+    },
+    {
+      "description": "Dragon Token is the native staking and governance token of Dungeon Chain.",
+      "denom_units": [
+        {
+          "denom": "ibc/062CA1F72787DB36CE8FEA8EC733293215A5554646650A9B92BFA498802A11AA",
+          "exponent": 0,
+          "aliases": [
+            "udgn"
+          ]
+        },
+        {
+          "denom": "DGN",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/062CA1F72787DB36CE8FEA8EC733293215A5554646650A9B92BFA498802A11AA",
+      "name": "Dragon Coin",
+      "display": "DGN",
+      "symbol": "DGN",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "dungeon",
+            "base_denom": "udgn",
+            "channel_id": "channel-5317"
+          },
+          "chain": {
+            "channel_id": "channel-12",
+            "path": "transfer/channel-12/udgn"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "dungeon",
+            "base_denom": "udgn"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dungeon/images/DGN.png",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dungeon/images/DGN.png"
+      },
+      "coingecko_id": "dragon-coin-2"
+    },
+    {
+      "description": "FARM Coin - premium currency of the FarmGameBE game",
+      "denom_units": [
+        {
+          "denom": "factory/bze1p69yhn073fcz36dctksrf7ekdgjnuy47mel4sh/ufmc",
+          "exponent": 0
+        },
+        {
+          "denom": "fmc",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "sdk.coin",
+      "base": "factory/bze1p69yhn073fcz36dctksrf7ekdgjnuy47mel4sh/ufmc",
+      "name": "FARM Coin",
+      "display": "fmc",
+      "symbol": "FMC",
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/beezee/images/fmc.png"
+      },
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/beezee/images/fmc.png"
+        }
+      ],
+      "socials": {
+        "website": "https://farmgamebe.online"
+      }
     }
   ]
 }

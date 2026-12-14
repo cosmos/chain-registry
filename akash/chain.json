@@ -15,10 +15,10 @@
     "fee_tokens": [
       {
         "denom": "uakt",
-        "fixed_min_gas_price": 0.025,
-        "low_gas_price": 0.025,
-        "average_gas_price": 0.025,
-        "high_gas_price": 0.025
+        "fixed_min_gas_price": 0.05,
+        "low_gas_price": 0.05,
+        "average_gas_price": 0.05,
+        "high_gas_price": 0.05
       }
     ]
   },
@@ -235,18 +235,22 @@
       {
         "id": "86f866a645bcc25d3d26fe8dffbd603ebfc0d6ee",
         "address": "142.132.158.93:12856"
+      },
+      {
+        "id": "c318e3febe1bac5dc1b2b3e43d906517321f1386",
+        "address": "148.251.53.24:12856"
       }
     ]
   },
   "apis": {
     "rpc": [
       {
-        "address": "https://rpc-akash.ecostake.com:443",
-        "provider": "ecostake"
+        "address": "https://akash.rpc.uquad.org:443",
+        "provider": "QUAD"
       },
       {
-        "address": "https://akash-rpc.polkachu.com",
-        "provider": "Polkachu"
+        "address": "https://rpc-akash.ecostake.com:443",
+        "provider": "ecostake"
       },
       {
         "address": "https://akash-rpc.kleomedes.network",
@@ -255,10 +259,6 @@
       {
         "address": "https://akash-mainnet-rpc.cosmonautstakes.com:443",
         "provider": "Cosmonaut Stakes"
-      },
-      {
-        "address": "https://akash-rpc.w3coins.io",
-        "provider": "w3coins"
       },
       {
         "address": "https://akash-rpc.publicnode.com:443",
@@ -271,9 +271,21 @@
       {
         "address": "https://akash.api.pocket.network",
         "provider": "Pocket Network"
+      },
+      {
+        "address": "https://akash-rpc.polkachu.com:443",
+        "provider": "Polkachu"
+      },
+      {
+        "address": "https://akash-mainnet-rpc.crouton.digital",
+        "provider": "Crouton Digital"
       }
     ],
     "rest": [
+      {
+        "address": "https://akash.rpc.uquad.org:443",
+        "provider": "QUAD"
+      },
       {
         "address": "https://rest-akash.ecostake.com",
         "provider": "ecostake"
@@ -291,16 +303,8 @@
         "provider": "Kleomedes"
       },
       {
-        "address": "https://api-akash-01.stakeflow.io",
-        "provider": "Stakeflow"
-      },
-      {
         "address": "https://akash-mainnet-rest.cosmonautstakes.com:443",
         "provider": "Cosmonaut Stakes"
-      },
-      {
-        "address": "https://akash-api.w3coins.io",
-        "provider": "w3coins"
       },
       {
         "address": "https://akash-rest.publicnode.com",
@@ -317,6 +321,10 @@
       {
         "address": "https://akash.api.pocket.network",
         "provider": "Pocket Network"
+      },
+      {
+        "address": "https://akash-mainnet-api.crouton.digital",
+        "provider": "Crouton Digital"
       }
     ],
     "grpc": [
@@ -327,6 +335,14 @@
       {
         "address": "akash-grpc.publicnode.com:443",
         "provider": "Allnodes ⚡️ Nodes & Staking"
+      },
+      {
+        "address": "akash-grpc.polkachu.com:12890",
+        "provider": "Polkachu"
+      },
+      {
+        "address": "akash-mainnet-grpc.crouton.digital:12890",
+        "provider": "Crouton Digital"
       }
     ]
   },
@@ -386,12 +402,56 @@
       "url": "https://akash.valopers.com/",
       "tx_page": "https://akash.valopers.com/transactions/${txHash}",
       "account_page": "https://akash.valopers.com/account/${accountAddress}"
+    },
+    {
+      "kind": "moon-runners",
+      "url": "https://moon-runners.net/akash/mainnet",
+      "tx_page": "https://moon-runners.net/akash/mainnet/finder?search=${txHash}",
+      "account_page": "https://moon-runners.net/akash/mainnet/finder?search=${accountAddress}"
+    },
+    {
+      "kind": "Crouton Digital",
+      "url": "https://explorer.crouton.digital/mainnets/akash/overview",
+      "tx_page": "https://explorer.crouton.digital/mainnets/akash/transactions/${txHash}",
+      "account_page": "https://explorer.crouton.digital/mainnets/akash/account/${accountAddress}"
     }
   ],
   "images": [
     {
       "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/akash/images/akt.png",
       "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/akash/images/akt.svg"
+    }
+  ],
+  "snapshots": [
+    {
+      "provider": "High Stakes 🇨🇭",
+      "url": "https://tools.highstakes.ch/snapshots/akash",
+      "latest_url": "https://tools.highstakes.ch/files/akash.tar.gz",
+      "type": "pruned",
+      "db_backend": "goleveldb",
+      "frequency": "every 3h",
+      "compression": "tar",
+      "checksum_available": true
+    },
+    {
+      "url": "https://polkachu.com/tendermint_snapshots/akash",
+      "type": "pruned",
+      "compression": "lz4",
+      "checksum_available": false,
+      "provider": "Polkachu"
+    },
+    {
+      "url": "https://kleomedes.cloud/chains/akash",
+      "latest_url": "https://api.kleomedes.network/api/v2/snapshots/akash/latest",
+      "type": "pruned",
+      "compression": "zstd",
+      "provider": "Kleomedes"
+    },
+    {
+      "provider": "Crouton Digital",
+      "url": "https://storage.crouton.digital/mainnet/akash/snapshots/akash_latest.tar.lz4",
+      "type": "pruned",
+      "compression": "lz4"
     }
   ]
 }

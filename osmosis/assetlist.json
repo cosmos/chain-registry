@@ -248,8 +248,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/wbtc.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/wbtc.svg"
         }
-      ],
-      "coingecko_id": "axlwbtc"
+      ]
     },
     {
       "description": "Tether's USD stablecoin on Axelar",
@@ -1041,7 +1040,8 @@
       "coingecko_id": "terrausd"
     },
     {
-      "description": "The native token of Stargaze",
+      "description": "(Deprecated) STARS bridged from legacy Stargaze. STARS has migrated to the Cosmos Hub.",
+      "deprecated": true,
       "denom_units": [
         {
           "denom": "ibc/987C17B11ABC2B20019178ACE62929FE9840202CE79498E29FE8E5CB02B7C0A4",
@@ -1059,7 +1059,7 @@
       "base": "ibc/987C17B11ABC2B20019178ACE62929FE9840202CE79498E29FE8E5CB02B7C0A4",
       "name": "Stargaze",
       "display": "stars",
-      "symbol": "STARS",
+      "symbol": "STARS.legacy",
       "traces": [
         {
           "type": "ibc",
@@ -1086,6 +1086,55 @@
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stargaze/images/stars.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stargaze/images/stars.svg"
+        }
+      ]
+    },
+    {
+      "description": "The native STARS token, migrated from Stargaze to the Cosmos Hub.",
+      "denom_units": [
+        {
+          "denom": "ibc/68BAF19F76BAC04C4CEA06325EF91D43E8637AE43EAC7887CE6211B4B99E1EC0",
+          "exponent": 0,
+          "aliases": [
+            "factory/cosmos1s8qx0zvz8yd6e4x0mqmqf7fr9vvfn6226hkvrq/ustars"
+          ]
+        },
+        {
+          "denom": "stars",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/68BAF19F76BAC04C4CEA06325EF91D43E8637AE43EAC7887CE6211B4B99E1EC0",
+      "name": "Stargaze",
+      "display": "stars",
+      "symbol": "STARS",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "cosmoshub",
+            "base_denom": "factory/cosmos1s8qx0zvz8yd6e4x0mqmqf7fr9vvfn6226hkvrq/ustars",
+            "channel_id": "channel-141"
+          },
+          "chain": {
+            "channel_id": "channel-0",
+            "path": "transfer/channel-0/factory/cosmos1s8qx0zvz8yd6e4x0mqmqf7fr9vvfn6226hkvrq/ustars"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/stars.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/stars.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "cosmoshub",
+            "base_denom": "factory/cosmos1s8qx0zvz8yd6e4x0mqmqf7fr9vvfn6226hkvrq/ustars"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/stars.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/stars.svg"
         }
       ],
       "coingecko_id": "stargaze"
@@ -1395,7 +1444,8 @@
       "coingecko_id": "sentinel"
     },
     {
-      "description": "The IRIS token is the native governance token for the IrisNet chain.",
+      "description": "Deprecated: IRIS voucher from the halted irishub-1 chain (transfer/channel-6/uiris), no longer redeemable. This denom also carries about 455 billion IRIS from the exploit; use the irishub-2 compensation voucher instead.",
+      "deprecated": true,
       "denom_units": [
         {
           "denom": "ibc/7C4D60AA95E5A7558B0A364860979CA34B7FF8AAF255B87AF9E879374470CEC0",
@@ -1405,20 +1455,20 @@
           ]
         },
         {
-          "denom": "iris",
+          "denom": "oldiris",
           "exponent": 6
         }
       ],
       "type_asset": "ics20",
       "base": "ibc/7C4D60AA95E5A7558B0A364860979CA34B7FF8AAF255B87AF9E879374470CEC0",
       "name": "IRISnet",
-      "display": "iris",
-      "symbol": "IRIS",
+      "display": "oldiris",
+      "symbol": "OLDIRIS",
       "traces": [
         {
           "type": "ibc",
           "counterparty": {
-            "chain_name": "irisnet",
+            "chain_name": "irisnet1",
             "base_denom": "uiris",
             "channel_id": "channel-3"
           },
@@ -1435,14 +1485,62 @@
       "images": [
         {
           "image_sync": {
+            "chain_name": "irisnet1",
+            "base_denom": "uiris"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.svg"
+        }
+      ]
+    },
+    {
+      "description": "The IRIS compensation voucher issued on irishub-2 (1:1 for pre-attack Osmosis holdings at height 71034265).",
+      "denom_units": [
+        {
+          "denom": "ibc/E56531F1D827F47AB2BE539DBF37A71715F856D964C1F4C385E3755D27A23E4D",
+          "exponent": 0,
+          "aliases": [
+            "uiris"
+          ]
+        },
+        {
+          "denom": "iris",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/E56531F1D827F47AB2BE539DBF37A71715F856D964C1F4C385E3755D27A23E4D",
+      "name": "IRISnet",
+      "display": "iris",
+      "symbol": "IRIS",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "irisnet",
+            "base_denom": "uiris",
+            "channel_id": "channel-0"
+          },
+          "chain": {
+            "channel_id": "channel-111109",
+            "path": "transfer/channel-111109/uiris"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
             "chain_name": "irisnet",
             "base_denom": "uiris"
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.svg"
         }
-      ],
-      "coingecko_id": "iris-network"
+      ]
     },
     {
       "description": "IOV coin is the token for the Starname (IOV) Asset Name Service",
@@ -1540,8 +1638,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/emoney/images/ngm.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/emoney/images/ngm.svg"
         }
-      ],
-      "coingecko_id": "e-money"
+      ]
     },
     {
       "description": "e-Money EUR stablecoin. Audited and backed by fiat EUR deposits and government bonds.",
@@ -1686,8 +1783,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/impacthub/images/ixo.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/impacthub/images/ixo.svg"
         }
-      ],
-      "coingecko_id": "ixo"
+      ]
     },
     {
       "description": "The BCNA coin is the transactional token within the BitCanna network, serving the legal cannabis industry through its payment network, supply chain and trust network.",
@@ -1980,8 +2076,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/comdex/images/cmdx.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/comdex/images/cmdx.svg"
         }
-      ],
-      "coingecko_id": "comdex"
+      ]
     },
     {
       "description": "Native token for the cheqd network",
@@ -2186,8 +2281,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/desmos/images/dsm.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/desmos/images/dsm.svg"
         }
-      ],
-      "coingecko_id": "desmos"
+      ]
     },
     {
       "description": "Native token of Dig Chain",
@@ -2849,8 +2943,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/images/neta.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/images/neta.svg"
         }
-      ],
-      "coingecko_id": "neta"
+      ]
     },
     {
       "description": "The INJ token is the native governance token for the Injective chain.",
@@ -4045,8 +4138,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/kava/images/hard.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/kava/images/hard.svg"
         }
-      ],
-      "coingecko_id": "kava-lend"
+      ]
     },
     {
       "description": "Governance token of Kava Swap Protocol",
@@ -4194,6 +4286,7 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/genesisl1/images/l1.svg"
         }
       ],
+      "coingecko_id": "genesisl1",
       "keywords": [
         "osmosis_unstable"
       ]
@@ -5208,8 +5301,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/kava/images/usdx.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/kava/images/usdx.svg"
         }
-      ],
-      "coingecko_id": "usdx"
+      ]
     },
     {
       "description": "BLD is the token used to secure the Agoric chain through staking and to backstop Inter Protocol.",
@@ -5558,8 +5650,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/ststars.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/ststars.svg"
         }
-      ],
-      "coingecko_id": "stride-staked-stars"
+      ]
     },
     {
       "description": "Solarbank DAO Governance Token for speeding up the shift to renewable and green energy",
@@ -6101,8 +6192,7 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/unification/images/fund.svg",
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/unification/images/fund.png"
         }
-      ],
-      "coingecko_id": "unification"
+      ]
     },
     {
       "description": "The native staking and governance token of Jackal.",
@@ -6408,8 +6498,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/stkd-scrt.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/stkd-scrt.svg"
         }
-      ],
-      "coingecko_id": "stkd-scrt"
+      ]
     },
     {
       "description": "BeeZee native blockchain",
@@ -6606,8 +6695,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/comdex/images/cmst.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/comdex/images/cmst.svg"
         }
-      ],
-      "coingecko_id": "composite"
+      ]
     },
     {
       "description": "The native EVM, governance and staking token of the Imversed",
@@ -6706,8 +6794,9 @@
       ]
     },
     {
-      "description": "The native token cw20 for PHMN on Juno Chain",
+      "description": "(Deprecated) PHMN bridged from legacy Juno CW20. PHMN has migrated to the Cosmos Hub.",
       "extended_description": "$PHMN is the governance token of a distributed validator. Similar to PoS chains, each holder possesses voting rights proportionate to the number of locked tokens. PHMN holders can govern the POSTHUMAN validator via DAODAO. For instance, decisions such as diversifying the treasury, updating the validator's commission rate, or exiting the network are determined by the PHMN community.",
+      "deprecated": true,
       "denom_units": [
         {
           "denom": "ibc/D3B574938631B0A1BA704879020C696E514CFADAA7643CDE4BD5EB010BDE327B",
@@ -6725,7 +6814,7 @@
       "base": "ibc/D3B574938631B0A1BA704879020C696E514CFADAA7643CDE4BD5EB010BDE327B",
       "name": "POSTHUMAN",
       "display": "phmn",
-      "symbol": "PHMN",
+      "symbol": "PHMN.legacy",
       "traces": [
         {
           "type": "ibc-cw20",
@@ -6756,7 +6845,6 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/images/phmn.svg"
         }
       ],
-      "coingecko_id": "posthuman",
       "socials": {
         "website": "https://posthuman.digital/",
         "x": "https://x.com/POSTHUMAN_DVS"
@@ -6916,8 +7004,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/persistence/images/stkatom.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/persistence/images/stkatom.svg"
         }
-      ],
-      "coingecko_id": "stkatom"
+      ]
     },
     {
       "description": "The native staking and governance token of the Dyson Protocol",
@@ -8403,8 +8490,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/regen/images/nct.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/regen/images/nct.svg"
         }
-      ],
-      "coingecko_id": "toucan-protocol-nature-carbon-tonne"
+      ]
     },
     {
       "description": "Celestims",
@@ -8945,8 +9031,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/silk.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/silk.svg"
         }
-      ],
-      "coingecko_id": "silk-bcec1136-561c-4706-a42c-8b67d0d7f7d2"
+      ]
     },
     {
       "description": "Mille: the 1000th token on osmosis",
@@ -9193,8 +9278,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/shd.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/shd.svg"
         }
-      ],
-      "coingecko_id": "shade-protocol"
+      ]
     },
     {
       "description": "The native token of Bluzelle",
@@ -11237,6 +11321,56 @@
       ]
     },
     {
+      "description": "USD Coin issued natively on Injective by Circle",
+      "denom_units": [
+        {
+          "denom": "ibc/794C7D7F3B857713878A3A1927251FA6AC1EEE520424C1F6FAFE9BA26D476138",
+          "exponent": 0
+        },
+        {
+          "denom": "usdc",
+          "exponent": 6
+        }
+      ],
+      "base": "ibc/794C7D7F3B857713878A3A1927251FA6AC1EEE520424C1F6FAFE9BA26D476138",
+      "name": "Injective USDC",
+      "display": "usdc",
+      "symbol": "USDC.inj",
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
+      },
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a",
+            "channel_id": "channel-8"
+          },
+          "chain": {
+            "channel_id": "channel-122",
+            "path": "transfer/channel-122/erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          }
+        }
+      ],
+      "type_asset": "ics20",
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "coingecko_id": "usd-coin"
+    },
+    {
       "description": "USDC is a fully collateralized US Dollar stablecoin developed by CENTRE, the open source project with Circle being the first of several forthcoming issuers.",
       "denom_units": [
         {
@@ -11256,7 +11390,7 @@
       "base": "ibc/498A0751C798A0D9A389AA3691123DADA57DAA4FE165D5C75894505B876BA6E4",
       "name": "USDC",
       "display": "usdc",
-      "symbol": "USDC",
+      "symbol": "USDC.n",
       "traces": [
         {
           "type": "ibc",
@@ -11281,8 +11415,8 @@
             "chain_name": "ethereum",
             "base_denom": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
           },
-          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
           "theme": {
             "circle": true
           }
@@ -11563,8 +11697,7 @@
         {
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/images/CDT.svg"
         }
-      ],
-      "coingecko_id": "collateralized-debt-token"
+      ]
     },
     {
       "description": "Membrane's protocol token",
@@ -11590,8 +11723,7 @@
         {
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/osmosis/images/MBRN.svg"
         }
-      ],
-      "coingecko_id": "membrane"
+      ]
     },
     {
       "description": "The native token of SGE Network",
@@ -14361,8 +14493,7 @@
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/images/astro.png"
         }
-      ],
-      "coingecko_id": "astroport-fi"
+      ]
     },
     {
       "description": "A clan of 11y bad kids crafting chaos on the Cosmos eco. One bad memecoin to rule them all  $BADKID. Airdropped to Badkids NFT holders and $STARS stakers. It's so bad, your wallet's throwing a tantrum for it.",
@@ -16114,8 +16245,7 @@
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/images/astro.png"
         }
-      ],
-      "coingecko_id": "astroport-fi"
+      ]
     },
     {
       "description": "Astroport is a neutral marketplace where anyone, from anywhere in the galaxy, can dock to trade their wares.",
@@ -18180,6 +18310,53 @@
       ]
     },
     {
+      "description": "An alloy of USDC asset variants on Osmosis.",
+      "extended_description": "Multiple USD Coin variants on Osmosis comprise the liquidity backing of a tokenized transmuter pool to create an alloy of USDC.",
+      "denom_units": [
+        {
+          "denom": "factory/osmo147h5x9pcj7lm0cttlaefx6sqq5vdfnmwfcqxkmjd7exqm9gc7grqhr75m0/alloyed/allUSDC",
+          "exponent": 0
+        },
+        {
+          "denom": "allUSDC",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "sdk.coin",
+      "address": "osmo147h5x9pcj7lm0cttlaefx6sqq5vdfnmwfcqxkmjd7exqm9gc7grqhr75m0",
+      "base": "factory/osmo147h5x9pcj7lm0cttlaefx6sqq5vdfnmwfcqxkmjd7exqm9gc7grqhr75m0/alloyed/allUSDC",
+      "name": "USD Coin",
+      "display": "allUSDC",
+      "symbol": "USDC",
+      "traces": [
+        {
+          "type": "synthetic",
+          "counterparty": {
+            "chain_name": "ethereum",
+            "base_denom": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          },
+          "provider": "Osmosis"
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "ethereum",
+            "base_denom": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          },
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+          "theme": {
+            "circle": true
+          }
+        }
+      ]
+    },
+    {
       "description": "Whinecoin is an experimental memecoin by the Sommelier Finance team.",
       "denom_units": [
         {
@@ -19424,8 +19601,7 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/routerchain/images/router.svg",
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/routerchain/images/router.png"
         }
-      ],
-      "coingecko_id": "router-protocol-2"
+      ]
     },
     {
       "description": "An alloy of OP asset variants on Osmosis.",
@@ -20514,8 +20690,7 @@
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/andromeda/images/andromeda-logo.png"
         }
-      ],
-      "coingecko_id": "andromeda-2"
+      ]
     },
     {
       "description": "Chain-key Bitcoin bridged via Omnity Network.",
@@ -21984,8 +22159,7 @@
             "circle": true
           }
         }
-      ],
-      "coingecko_id": "mantra-dao"
+      ]
     },
     {
       "description": "The native staking and governance token of AtomOne",
@@ -22402,8 +22576,7 @@
           },
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/images/dATOM.svg"
         }
-      ],
-      "coingecko_id": "drop-staked-atom"
+      ]
     },
     {
       "description": "The Sherpa memecoin",
@@ -22526,7 +22699,8 @@
       ]
     },
     {
-      "description": "XION is the first walletless L1 blockchain purpose built for consumer adoption through chain abstraction.",
+      "description": "Verona is the intelligence layer for AI.",
+      "extended_description": "Verona is the intelligence layer for AI. It makes user-verified data portable, private, and programmable, so agents can transact on information the user actually owns.",
       "denom_units": [
         {
           "denom": "ibc/2E3784772E70F7B3A638BA88F65C8BE125D3CDB6E28C6AABC51098C94F5E16A5",
@@ -22540,15 +22714,16 @@
           "denom": "XION",
           "exponent": 6,
           "aliases": [
-            "xion"
+            "xion",
+            "VERONA"
           ]
         }
       ],
       "type_asset": "ics20",
       "base": "ibc/2E3784772E70F7B3A638BA88F65C8BE125D3CDB6E28C6AABC51098C94F5E16A5",
-      "name": "Xion",
-      "display": "XION",
-      "symbol": "XION",
+      "name": "Verona",
+      "display": "VERONA",
+      "symbol": "VERONA",
       "traces": [
         {
           "type": "ibc",
@@ -22564,7 +22739,8 @@
         }
       ],
       "logo_URIs": {
-        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/xion/images/burnt-round.png"
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/xion/images/verona-main.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/xion/images/verona-main.svg"
       },
       "images": [
         {
@@ -22572,7 +22748,8 @@
             "chain_name": "xion",
             "base_denom": "uxion"
           },
-          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/xion/images/burnt-round.png"
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/xion/images/verona-main.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/xion/images/verona-main.svg"
         }
       ],
       "coingecko_id": "xion-2"
@@ -26448,8 +26625,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/noble/images/USDN.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/noble/images/USDN.svg"
         }
-      ],
-      "coingecko_id": "noble-dollar-usdn"
+      ]
     },
     {
       "description": "Formation Of $hit Tokens",
@@ -26482,17 +26658,21 @@
       "description": "The native token of Hippo Protocol.",
       "denom_units": [
         {
-          "denom": "ibc/955E5E0BED298F85956121C3BD627CEB12B858A9EB7C1ED24B1515A658318CE4",
+          "denom": "ibc/24C3429B835A84801EFEFC28C8CBDF787C4067D971CB6E510BB525FA462CCE1C",
           "exponent": 0,
           "aliases": [
             "ahp"
           ]
+        },
+        {
+          "denom": "hp",
+          "exponent": 18
         }
       ],
       "type_asset": "ics20",
-      "base": "ibc/955E5E0BED298F85956121C3BD627CEB12B858A9EB7C1ED24B1515A658318CE4",
+      "base": "ibc/24C3429B835A84801EFEFC28C8CBDF787C4067D971CB6E510BB525FA462CCE1C",
       "name": "Hippo Protocol",
-      "display": "ahp",
+      "display": "hp",
       "symbol": "HP",
       "traces": [
         {
@@ -26500,11 +26680,11 @@
           "counterparty": {
             "chain_name": "hippoprotocol",
             "base_denom": "ahp",
-            "channel_id": "channel-0"
+            "channel_id": "channel-1"
           },
           "chain": {
-            "channel_id": "channel-104931",
-            "path": "transfer/channel-104931/ahp"
+            "channel_id": "channel-110277",
+            "path": "transfer/channel-110277/ahp"
           }
         }
       ],
@@ -27867,7 +28047,6 @@
       "name": "GRDX",
       "display": "GRDX",
       "symbol": "GRDX",
-      "coingecko_id": "garudax",
       "socials": {
         "website": "https://garuda-defi.org/",
         "x": "https://x.com/garuda_defi"
@@ -28132,6 +28311,393 @@
         "website": "https://greystoneinc.io"
       },
       "type_asset": "sdk.coin"
+    },
+    {
+      "description": "Nether (NTHR) is the utility token of the Underworld NFT ecosystem, issued via tokenfactory on the Cosmos Hub. NTHR powers the NecroVault, a soft-staking platform where holders of Underworld collections earn rewards while keeping their NFTs in their wallets. Fixed supply: 21,000.",
+      "extended_description": "Nether is the core utility and value token of the Underworld ecosystem — built around NFTs, soft staking, rewards, and on-chain interaction inside the NecroVault. Forged on Cosmos and tied directly to the Underworld economy, NTHR connects multiple systems together: NFT staking rewards, loot boxes and reward mechanics, vault perks and VIP access, future ecosystem utilities, and liquidity incentives and staking rewards. Unlike passive tokens, NTHR is designed to be used. Holders can stake it inside the NecroVault to unlock deeper rewards, multipliers, and exclusive features tied to the Underworld collections and platform mechanics. The ecosystem currently includes multiple NFT collections that generate rewards through the NecroVault soft staking system, where users can earn tokens like BANE, RUIN, and NTHR while keeping their NFTs liquid in their wallets. With a limited supply of only 21,000 tokens, NTHR acts as the long-term asset of the Underworld — powering future expansions, reward systems, vault mechanics, raffles, ecosystem distributions, and experimental game theory features.",
+      "denom_units": [
+        {
+          "denom": "ibc/EFAAE3AD05AA79647A1587E363A11B6126CC83C8C0593171BB1892A39EB550DF",
+          "exponent": 0
+        },
+        {
+          "denom": "nthr",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/EFAAE3AD05AA79647A1587E363A11B6126CC83C8C0593171BB1892A39EB550DF",
+      "name": "Nether",
+      "display": "nthr",
+      "symbol": "NTHR",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "cosmoshub",
+            "base_denom": "factory/cosmos1wdja2gcsesyl07raq9jm3rcvu0sse5zkev0h8m/Nether",
+            "channel_id": "channel-141"
+          },
+          "chain": {
+            "channel_id": "channel-0",
+            "path": "transfer/channel-0/factory/cosmos1wdja2gcsesyl07raq9jm3rcvu0sse5zkev0h8m/Nether"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "cosmoshub",
+            "base_denom": "factory/cosmos1wdja2gcsesyl07raq9jm3rcvu0sse5zkev0h8m/Nether"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/nthr.png",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/nthr.png"
+      },
+      "socials": {
+        "website": "https://www.necrovault.com/",
+        "x": "https://x.com/Underworld_NFTs"
+      }
+    },
+    {
+      "description": "WOLO is the fixed-supply native token of WoloChain.",
+      "extended_description": "WOLO powers AoE2WAR betting, staking, rewards, and settlement for Age of Empires II matches.",
+      "denom_units": [
+        {
+          "denom": "ibc/D09120C7085DFA412DF77608DAD3A4797F5F097A038DA0C2E1D1426FC9CD836D",
+          "exponent": 0,
+          "aliases": [
+            "uwolo"
+          ]
+        },
+        {
+          "denom": "wolo",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/D09120C7085DFA412DF77608DAD3A4797F5F097A038DA0C2E1D1426FC9CD836D",
+      "name": "WOLO",
+      "display": "wolo",
+      "symbol": "WOLO",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "wolochain",
+            "base_denom": "uwolo",
+            "channel_id": "channel-0"
+          },
+          "chain": {
+            "channel_id": "channel-110224",
+            "path": "transfer/channel-110224/uwolo"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/wolochain/images/wolo.png"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "wolochain",
+            "base_denom": "uwolo"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/wolochain/images/wolo.png",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "socials": {
+        "website": "https://aoe2war.com"
+      }
+    },
+    {
+      "description": "pARTy (ART) - where art meets Cosmos. A fair-launched community token minted natively on Cosmos Hub and used for trading art on inscription.zone",
+      "extended_description": "ART is the main token of pARTy, a project that promotes art in Cosmos and was founded by one of the largest Cosmos art collectors - mosquito. ART token is used for one of pARTy's products - an inscription marketplace. Inscription.zone is a platform for permanent on-chain art inscriptions on the Cosmos Hub. The token is used as the currency to mint and trade artworks.\n\nThe max supply of ART is 2,541. The supply is held in the project's vault and is released through smart-contract staking to holders of pARTy NFT collections. 1% of IZ trading volume is burned. No token supply was assigned to the team and no NFTs were airdropped to anyone, the funds from NFT sales were transferred to artists who participated in pARTy collections. The main website for pARTy (pic.zone) includes our own ART token explorer with many stats. The ecosystem includes also cosmos.zone portal, a place which works as an encyclopedia for Cosmos art with live chat and analytics. On top of this pARTy is running pARTy TV - a Youtube channel for Cosmos art featuring news, reviews and interviews.",
+      "denom_units": [
+        {
+          "denom": "ibc/7D72341AF4AB0B2975BF933A425B81DAC2C940E50E7549207E2B3C6B14A9DAB2",
+          "exponent": 0
+        },
+        {
+          "denom": "art",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/7D72341AF4AB0B2975BF933A425B81DAC2C940E50E7549207E2B3C6B14A9DAB2",
+      "name": "pARTy",
+      "display": "art",
+      "symbol": "ART",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "cosmoshub",
+            "base_denom": "factory/cosmos1w9ee57gnduzm4l9h6xwn9tee9pyh8wlr4r9r35/art",
+            "channel_id": "channel-141"
+          },
+          "chain": {
+            "channel_id": "channel-0",
+            "path": "transfer/channel-0/factory/cosmos1w9ee57gnduzm4l9h6xwn9tee9pyh8wlr4r9r35/art"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "cosmoshub",
+            "base_denom": "factory/cosmos1w9ee57gnduzm4l9h6xwn9tee9pyh8wlr4r9r35/art"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/art.png"
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/cosmoshub/images/art.png"
+      },
+      "socials": {
+        "website": "https://pic.zone",
+        "x": "https://x.com/pARTy_in_Cosmos"
+      }
+    },
+    {
+      "description": "EURC via Eureka",
+      "denom_units": [
+        {
+          "denom": "ibc/D48A8DD25E1470CAE78CB83D41B5C2D0EF118FD7CAA00AB4C146F419793F5CC7",
+          "exponent": 0
+        },
+        {
+          "denom": "eurc",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/D48A8DD25E1470CAE78CB83D41B5C2D0EF118FD7CAA00AB4C146F419793F5CC7",
+      "name": "Euro Coin",
+      "display": "eurc",
+      "symbol": "EURC",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "cosmoshub",
+            "base_denom": "ibc/5512EB544A275E5375CE4D82233BDAA2D03002E352A9C6B0049175BD368DF10E",
+            "channel_id": "channel-141"
+          },
+          "chain": {
+            "channel_id": "channel-0",
+            "path": "transfer/channel-0/transfer/08-wasm-1369/0x1abaea1f7c830bd89acc67ec4af516284b1bc33c"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/eurc.png"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "cosmoshub",
+            "base_denom": "ibc/5512EB544A275E5375CE4D82233BDAA2D03002E352A9C6B0049175BD368DF10E"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/eurc.png"
+        }
+      ]
+    },
+    {
+      "description": "Tether Gold via Eureka",
+      "denom_units": [
+        {
+          "denom": "ibc/F20FE45BF7122CF10559EDEA032E37956D3314774EA6D8D1D46B87D138290C45",
+          "exponent": 0
+        },
+        {
+          "denom": "xaut",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/F20FE45BF7122CF10559EDEA032E37956D3314774EA6D8D1D46B87D138290C45",
+      "name": "Tether Gold",
+      "display": "xaut",
+      "symbol": "XAUt",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "cosmoshub",
+            "base_denom": "ibc/A96C4DBCB7E36F8D265E92240510DB0F29F39CE4AAF52DBDE686E448BA447886",
+            "channel_id": "channel-141"
+          },
+          "chain": {
+            "channel_id": "channel-0",
+            "path": "transfer/channel-0/transfer/08-wasm-1369/0x68749665ff8d2d112fa859aa293f07a622782f38"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/xaut.png"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "cosmoshub",
+            "base_denom": "ibc/A96C4DBCB7E36F8D265E92240510DB0F29F39CE4AAF52DBDE686E448BA447886"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/xaut.png"
+        }
+      ]
+    },
+    {
+      "description": "Wrapped Lido Staked Ether via Eureka",
+      "denom_units": [
+        {
+          "denom": "ibc/41395C34786CBF147112C037494AEDC78A6FB9A6408F558DB19C2382CCA357F9",
+          "exponent": 0
+        },
+        {
+          "denom": "wsteth",
+          "exponent": 18
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/41395C34786CBF147112C037494AEDC78A6FB9A6408F558DB19C2382CCA357F9",
+      "name": "Wrapped Lido Staked Ether",
+      "display": "wsteth",
+      "symbol": "wstETH",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "cosmoshub",
+            "base_denom": "ibc/1568B2266E9CF742A068567F052D6057366121943C61F62D82518AEEC4C07C7F",
+            "channel_id": "channel-141"
+          },
+          "chain": {
+            "channel_id": "channel-0",
+            "path": "transfer/channel-0/transfer/08-wasm-1369/0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/wsteth.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "cosmoshub",
+            "base_denom": "ibc/1568B2266E9CF742A068567F052D6057366121943C61F62D82518AEEC4C07C7F"
+          },
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/wsteth.svg"
+        }
+      ]
+    },
+    {
+      "description": "The native sovereign currency and governance token of the LUXA Layer 1 blockchain.",
+      "denom_units": [
+        {
+          "denom": "ibc/8965A5F178427372659F3DD28D1F40770A905038A48DFB5D9C3800A5D81BE5DD",
+          "exponent": 0,
+          "aliases": [
+            "uluxa"
+          ]
+        },
+        {
+          "denom": "LUXA",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/8965A5F178427372659F3DD28D1F40770A905038A48DFB5D9C3800A5D81BE5DD",
+      "name": "LUXA",
+      "display": "LUXA",
+      "symbol": "LUXA",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "luxa",
+            "base_denom": "uluxa",
+            "channel_id": "channel-1"
+          },
+          "chain": {
+            "channel_id": "channel-111100",
+            "path": "transfer/channel-111100/uluxa"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "luxa",
+            "base_denom": "uluxa"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png",
+          "theme": {
+            "circle": true
+          }
+        }
+      ]
+    },
+    {
+      "description": "The utility and energy token of the LUXA Network ecosystem.",
+      "denom_units": [
+        {
+          "denom": "ibc/542571FE2192CC1A704752965330FE63DAE9BA85E1B9E6E9B79912F62E1A2203",
+          "exponent": 0,
+          "aliases": [
+            "ushard"
+          ]
+        },
+        {
+          "denom": "SHARD",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/542571FE2192CC1A704752965330FE63DAE9BA85E1B9E6E9B79912F62E1A2203",
+      "name": "LUXA Shard",
+      "display": "SHARD",
+      "symbol": "SHARD",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "luxa",
+            "base_denom": "ushard",
+            "channel_id": "channel-1"
+          },
+          "chain": {
+            "channel_id": "channel-111100",
+            "path": "transfer/channel-111100/ushard"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.png"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "luxa",
+            "base_denom": "ushard"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.png",
+          "theme": {
+            "circle": true
+          }
+        }
+      ]
     }
   ]
 }

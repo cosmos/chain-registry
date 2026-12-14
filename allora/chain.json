@@ -79,6 +79,11 @@
         "id": "babc3f3f7804933265ec9c40ad94f4da8e9e0017",
         "address": "seed.rhinostake.com:26756",
         "provider": "RHINO 🦏"
+      },
+      {
+        "id": "ade4d8bc8cbe014af6ebdf3cb7b1e9ad36f412c0",
+        "address": "seeds.polkachu.com:26756",
+        "provider": "Polkachu"
       }
     ],
     "persistent_peers": [
@@ -101,22 +106,40 @@
       {
         "address": "https://allora-rpc.mainnet.allora.network",
         "provider": "allora"
+      },
+      {
+        "address": "https://allora-rpc.polkachu.com:443",
+        "provider": "Polkachu"
       }
     ],
     "rest": [
       {
         "address": "https://allora-api.mainnet.allora.network",
         "provider": "allora"
+      },
+      {
+        "address": "https://allora-api.polkachu.com",
+        "provider": "Polkachu"
       }
     ],
     "grpc": [
       {
         "address": "allora-grpc.mainnet.allora.network:443",
         "provider": "allora"
+      },
+      {
+        "address": "allora-grpc.polkachu.com:26790",
+        "provider": "Polkachu"
       }
     ]
   },
   "explorers": [
+    {
+      "kind": "Mintscan",
+      "url": "https://mintscan.io/allora/",
+      "tx_page": "https://mintscan.io/allora/tx/${txHash}",
+      "account_page": "https://mintscan.io/allora/address/${accountAddress}"
+    },
     {
       "kind": "Allora Studio",
       "url": "https://explorer.allora.network",
@@ -128,6 +151,15 @@
     {
       "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/allora/images/allora.png",
       "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/allora/images/allora.svg"
+    }
+  ],
+  "snapshots": [
+    {
+      "url": "https://polkachu.com/tendermint_snapshots/allora",
+      "type": "pruned",
+      "compression": "lz4",
+      "checksum_available": false,
+      "provider": "Polkachu"
     }
   ]
 }

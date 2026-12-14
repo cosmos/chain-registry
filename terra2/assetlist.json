@@ -81,8 +81,7 @@
       "socials": {
         "website": "https://astroport.fi/",
         "x": "https://x.com/astroport_fi"
-      },
-      "coingecko_id": "astroport-fi"
+      }
     },
     {
       "description": "Astroport is a neutral marketplace where anyone, from anywhere in the galaxy, can dock to trade their wares.",
@@ -129,8 +128,7 @@
       ],
       "logo_URIs": {
         "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/images/astro.png"
-      },
-      "coingecko_id": "astroport-fi"
+      }
     },
     {
       "description": "Dinheiros is the reserve currency of dioalma.protocol, an undivisible and rare token.",
@@ -1283,6 +1281,56 @@
       "type_asset": "sdk.coin"
     },
     {
+      "description": "USD Coin issued natively on Injective by Circle",
+      "denom_units": [
+        {
+          "denom": "ibc/E8481AD838C31D4FC12A504B10F9B4E2F830F8818D2735C2FFC707579B5FA60B",
+          "exponent": 0
+        },
+        {
+          "denom": "usdc",
+          "exponent": 6
+        }
+      ],
+      "base": "ibc/E8481AD838C31D4FC12A504B10F9B4E2F830F8818D2735C2FFC707579B5FA60B",
+      "name": "Injective USDC",
+      "display": "usdc",
+      "symbol": "USDC.inj",
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
+      },
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a",
+            "channel_id": "channel-151"
+          },
+          "chain": {
+            "channel_id": "channel-255",
+            "path": "transfer/channel-255/erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          }
+        }
+      ],
+      "type_asset": "ics20",
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "coingecko_id": "usd-coin"
+    },
+    {
       "description": "USDC is a fully collateralized US Dollar stablecoin developed by CENTRE, the open source project with Circle being the first of several forthcoming issuers.",
       "denom_units": [
         {
@@ -1302,7 +1350,7 @@
       "base": "ibc/2C962DAB9F57FE0921435426AE75196009FAA1981BF86991203C8411F8980FDB",
       "name": "USDC",
       "display": "usdc",
-      "symbol": "USDC",
+      "symbol": "USDC.n",
       "traces": [
         {
           "type": "synthetic",
@@ -1348,9 +1396,6 @@
           "theme": {
             "circle": true
           }
-        },
-        {
-          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
         }
       ],
       "coingecko_id": "usd-coin"
@@ -1743,6 +1788,44 @@
       ]
     },
     {
+      "description": "xCAPA is liquid staked CAPA. The xCAPA hub stakes CAPA in Solid governance and compounds its rewards.",
+      "denom_units": [
+        {
+          "denom": "factory/terra1em2n05k385nj7zmjey0vq0gpxzntz9l5z4mnhjqvg32yak07q8rqqyjrhc/xCAPA",
+          "exponent": 0
+        },
+        {
+          "denom": "xCAPA",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "sdk.coin",
+      "base": "factory/terra1em2n05k385nj7zmjey0vq0gpxzntz9l5z4mnhjqvg32yak07q8rqqyjrhc/xCAPA",
+      "name": "Solid Liquid Staked CAPA",
+      "display": "xCAPA",
+      "symbol": "xCAPA",
+      "traces": [
+        {
+          "type": "liquid-stake",
+          "counterparty": {
+            "chain_name": "terra2",
+            "base_denom": "cw20:terra1t4p3u8khpd7f8qzurwyafxt648dya6mp6vur3vaapswt6m24gkuqrfdhar"
+          },
+          "provider": "Solid Protocol"
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra2/images/xcapa.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra2/images/xcapa.svg"
+      },
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra2/images/xcapa.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra2/images/xcapa.svg"
+        }
+      ]
+    },
+    {
       "description": "PAX Gold bridged via Eureka on Cosmos Hub and relayed to Terra (phoenix-1) over IBC.",
       "denom_units": [
         {
@@ -1883,6 +1966,126 @@
       "name": "Eris Protocol LUNA/ampLUNA ampLP",
       "display": "amplp",
       "symbol": "LUNA-ampLUNA-ampLP"
+    },
+    {
+      "description": "The token of Deep State Luna, a community-run validator on Terra helmed by an artist and a Commander. We Cometh.",
+      "denom_units": [
+        {
+          "denom": "cw20:terra13lc4xzfmzfgds5zux5pp3zuqf665akrdzwlumnjykrt850n96lvsz5y0wg",
+          "exponent": 0
+        },
+        {
+          "denom": "deepstate",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "cw20",
+      "address": "terra13lc4xzfmzfgds5zux5pp3zuqf665akrdzwlumnjykrt850n96lvsz5y0wg",
+      "base": "cw20:terra13lc4xzfmzfgds5zux5pp3zuqf665akrdzwlumnjykrt850n96lvsz5y0wg",
+      "name": "DEEPSTATE",
+      "display": "deepstate",
+      "symbol": "DEEPSTATE",
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra2/images/deepstate.png"
+      },
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/terra2/images/deepstate.png"
+        }
+      ]
+    },
+    {
+      "description": "Stride Staked ATOM on Terra",
+      "denom_units": [
+        {
+          "denom": "ibc/FD9DBF0DB4D301313195159303811FD2FD72185C4B11A51659EFCD49D7FF1228",
+          "exponent": 0
+        },
+        {
+          "denom": "statom",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/FD9DBF0DB4D301313195159303811FD2FD72185C4B11A51659EFCD49D7FF1228",
+      "name": "Stride Staked ATOM",
+      "display": "statom",
+      "symbol": "stATOM",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "stride",
+            "base_denom": "stuatom",
+            "channel_id": "channel-52"
+          },
+          "chain": {
+            "channel_id": "channel-46",
+            "path": "transfer/channel-46/stuatom"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/statom.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/statom.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "stride",
+            "base_denom": "stuatom"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/statom.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/statom.svg"
+        }
+      ],
+      "coingecko_id": "stride-staked-atom"
+    },
+    {
+      "description": "Stride Staked LUNA on Terra",
+      "denom_units": [
+        {
+          "denom": "ibc/08095CEDEA29977C9DD0CE9A48329FDA622C183359D5F90CF04CC4FF80CBE431",
+          "exponent": 0
+        },
+        {
+          "denom": "stluna",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/08095CEDEA29977C9DD0CE9A48329FDA622C183359D5F90CF04CC4FF80CBE431",
+      "name": "Stride Staked LUNA",
+      "display": "stluna",
+      "symbol": "stLUNA",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "stride",
+            "base_denom": "stuluna",
+            "channel_id": "channel-52"
+          },
+          "chain": {
+            "channel_id": "channel-46",
+            "path": "transfer/channel-46/stuluna"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/stluna.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/stluna.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "stride",
+            "base_denom": "stuluna"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/stluna.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/stride/images/stluna.svg"
+        }
+      ]
     }
   ]
 }

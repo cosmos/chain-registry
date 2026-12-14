@@ -11,25 +11,32 @@
   "daemon_name": "zigchaind",
   "node_home": "$HOME/.zigchain",
   "key_algos": [
+    "ethsecp256k1",
     "secp256k1"
   ],
-  "slip44": 118,
+  "extra_codecs": [
+    "ethermint"
+  ],
+  "slip44": 60,
+  "alternative_slip44s": [
+    118
+  ],
   "description": "ZIGChain (ZIG) is a Layer 1 blockchain focused on unlocking financial opportunities for everyone - regardless of their income, location, or level of knowledge.",
   "fees": {
     "fee_tokens": [
       {
-        "denom": "uzig",
-        "fixed_min_gas_price": 0.0025,
-        "low_gas_price": 0.0025,
-        "average_gas_price": 0.025,
-        "high_gas_price": 0.05
+        "denom": "azig",
+        "fixed_min_gas_price": 2500000000,
+        "low_gas_price": 2500000000,
+        "average_gas_price": 25000000000,
+        "high_gas_price": 50000000000
       }
     ]
   },
   "staking": {
     "staking_tokens": [
       {
-        "denom": "uzig"
+        "denom": "azig"
       }
     ],
     "lock_duration": {
@@ -38,38 +45,36 @@
   },
   "codebase": {
     "git_repo": "https://github.com/ZIGChain/zigchain",
-    "recommended_version": "2.0.0",
+    "recommended_version": "6.2.0",
     "compatible_versions": [
-      "2.0.0"
+      "6.2.0"
     ],
     "consensus": {
       "type": "cometbft",
-      "version": "0.38.19"
+      "version": "0.38.26"
     },
     "sdk": {
       "type": "cosmos",
-      "version": "0.53.4"
+      "version": "0.53.8"
     },
     "ibc": {
       "type": "go",
-      "version": "10.1.0"
+      "version": "10.5.0"
     },
     "cosmwasm": {
-      "version": "0.55.1",
+      "version": "0.60.9",
       "enabled": true
     },
     "genesis": {
       "genesis_url": "https://github.com/ZIGChain/networks/raw/main/zigchain-1/genesis.json"
     },
     "binaries": {
-      "linux/amd64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/zig-test-2/binaries/zigchaind-v2.0.0-linux-amd64.tar.gz?checksum=sha256:8f2a4a51fa2d73b7bc61c33d30332fb61e76ed0be4a381a37d27aa17115a9040",
-      "darwin/amd64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/zig-test-2/binaries/zigchaind-v2.0.0-darwin-amd64.tar.gz?checksum=sha256:6269882ccb1caf0af7600f2d24f5aeae7710290aba299d0d4ed607c6e63da803",
-      "darwin/arm64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/zig-test-2/binaries/zigchaind-v2.0.0-darwin-arm64.tar.gz?checksum=sha256:07f59514973d67e0d09c27b1be50da78f3b824518f1ee4735c09322ec1bd3789"
+      "linux/amd64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/binaries/v6.2.0/zigchaind-v6.2.0-linux-amd64.tar.gz?checksum=sha256:5bd7d2507e36be781e42415e94981dd935938c3ad5558742db31703a774a4406"
     },
-    "tag": "v2.0.0",
+    "tag": "v6.2.0",
     "language": {
       "type": "go",
-      "version": "1.25.4"
+      "version": "1.26.10"
     }
   },
   "logo_URIs": {
@@ -102,24 +107,9 @@
     ],
     "persistent_peers": [
       {
-        "id": "02012b12f72a6c25acb8a1ce5a760d949777e1af",
-        "address": "116.203.245.89:26684",
-        "provider": "Polkachu"
-      },
-      {
-        "id": "e48a06be575b37816b62cb339979aefeb49a20f4",
-        "address": "116.203.73.109:26684",
-        "provider": "Polkachu"
-      },
-      {
         "id": "79b082fc208a8cd6baa0937490d15d587dc41484",
         "address": "52.213.183.66:26656",
         "provider": "NodeStake"
-      },
-      {
-        "id": "ce6800cf864cdb21848ac79ab29042be43cab0c3",
-        "address": "65.109.106.210:32856",
-        "provider": "Polkachu"
       },
       {
         "id": "9c7330ffa66fbdb1db4d9a586150c648e13fc532",
@@ -135,11 +125,6 @@
         "id": "e79a958a3b57ecd38ba2c85b6d9e515f5cb18645",
         "address": "151.115.90.237:26656",
         "provider": "NodeStake"
-      },
-      {
-        "id": "bbf4a1857cdcb2c0c69dce5f10989c2f2a65a682",
-        "address": "65.21.10.181:32856",
-        "provider": "Polkachu"
       }
     ]
   },
@@ -201,9 +186,21 @@
         "address": "grpc.zigchain.nodestake.org:443",
         "provider": "NodeStake"
       }
+    ],
+    "evm-http-jsonrpc": [
+      {
+        "address": "https://public-zigchain-evm-rpc.numia.xyz",
+        "provider": "Numia"
+      }
     ]
   },
   "explorers": [
+    {
+      "kind": "Mintscan",
+      "url": "https://mintscan.io/zigchain/",
+      "tx_page": "https://mintscan.io/zigchain/tx/${txHash}",
+      "account_page": "https://mintscan.io/zigchain/address/${accountAddress}"
+    },
     {
       "kind": "range",
       "url": "https://app.range.org/address/zigchain/zigchain",
@@ -233,6 +230,16 @@
     "zigchain",
     "rwa",
     "wealth generation infrastructure",
-    "wasm"
+    "wasm",
+    "evm"
+  ],
+  "snapshots": [
+    {
+      "url": "https://polkachu.com/tendermint_snapshots/zigchain",
+      "type": "pruned",
+      "compression": "lz4",
+      "checksum_available": false,
+      "provider": "Polkachu"
+    }
   ]
 }

@@ -4,7 +4,7 @@
   "assets": [
     {
       "description": "Dragon Token is the native staking and governance token of Dungeon Chain, serving as the backbone of the ecosystem. Its primary roles include staking, where users stake Dragon Tokens to secure the network, enhance its functionality, and earn rewards in return; governance, granting token holders voting rights to influence key decisions such as game onboarding, protocol updates, and community-driven initiatives; and ecosystem growth, facilitating transactions, incentivizing developers, and promoting the creation of new interchain games. Dragon Token ensures a decentralized, fair, and community-driven ecosystem, fostering the evolution of blockchain-based gaming. It plays a crucial role in driving the growth of Dungeon Chain by empowering both developers and players to participate actively in the ecosystem's governance and success.",
-      "extended_description": "Dungeon Chain is a groundbreaking, permissioned blockchain designed specifically for interchain gaming. Launched as the first permissionless ICS (Interchain Security) chain, Dungeon Chain empowers developers and players to participate in a seamless gaming ecosystem that bridges multiple blockchains. By leveraging ICS technology, it ensures robust security, scalability, and interoperability across gaming projects. Dungeon Chain features an interchain gaming platform that allows games to interact across multiple blockchains, enabling shared assets, gameplay mechanics, and player data. It is permissioned yet inclusive, offering a streamlined, transparent process for developers to onboard games while maintaining quality and security. With high transaction throughput and low latency, it provides scalability for gamers, ensuring a smooth experience even during peak usage. Additionally, its developer-friendly ecosystem includes tools, SDKs, and documentation to facilitate the creation and integration of games into the platform. Dungeon Chain's vision is to redefine how games interact with blockchain technology by creating a secure, scalable, and specialized environment for interchain games, unlocking new possibilities for player ownership, collaboration, and innovation in gaming.",
+      "extended_description": "Dungeon Chain is a sovereign Cosmos SDK blockchain designed specifically for interchain gaming. Built with native IBC interoperability and CosmWasm support, Dungeon Chain empowers developers and players to participate in a seamless gaming ecosystem that bridges multiple blockchains. It ensures robust security, scalability, and interoperability across gaming projects. Dungeon Chain features an interchain gaming platform that allows games to interact across multiple blockchains, enabling shared assets, gameplay mechanics, and player data. With high transaction throughput and low latency, it provides scalability for gamers, ensuring a smooth experience even during peak usage. Additionally, its developer-friendly ecosystem includes tools, SDKs, and documentation to facilitate the creation and integration of games into the platform. Dungeon Chain's vision is to redefine how games interact with blockchain technology by creating a secure, scalable, and specialized environment for interchain games, unlocking new possibilities for player ownership, collaboration, and innovation in gaming.",
       "denom_units": [
         {
           "denom": "udgn",
@@ -24,7 +24,7 @@
         "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dungeon/images/DGN.png"
       },
       "socials": {
-        "website": "https://www.cryptodungeon.org",
+        "website": "https://dungeongames.io",
         "x": "https://x.com/cryptodungeonma"
       },
       "images": [
@@ -36,6 +36,50 @@
         }
       ],
       "type_asset": "sdk.coin"
+    },
+    {
+      "description": "Bitcoin bridged to Dungeon Chain via the Crypto Dungeon FROST Taproot custody bridge (dnBTC).",
+      "denom_units": [
+        {
+          "denom": "factory/dungeon1wtzjvusmm6r370k0nfwtejywl4qklf7rmhf0ng43tdsqh70cljjqc7gh6q/wbtc",
+          "exponent": 0,
+          "aliases": [
+            "sat"
+          ]
+        },
+        {
+          "denom": "dnbtc",
+          "exponent": 8
+        }
+      ],
+      "type_asset": "sdk.coin",
+      "base": "factory/dungeon1wtzjvusmm6r370k0nfwtejywl4qklf7rmhf0ng43tdsqh70cljjqc7gh6q/wbtc",
+      "name": "Dungeon Bridged Bitcoin",
+      "display": "dnbtc",
+      "symbol": "dnBTC",
+      "traces": [
+        {
+          "type": "bridge",
+          "counterparty": {
+            "chain_name": "bitcoin",
+            "base_denom": "sat"
+          },
+          "provider": "Crypto Dungeon"
+        }
+      ],
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dungeon/images/dnbtc.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dungeon/images/dnbtc.svg",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dungeon/images/dnbtc.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dungeon/images/dnbtc.svg"
+      }
     },
     {
       "description": "The native staking and governance token of the Cosmos Hub.",
@@ -256,7 +300,7 @@
       "base": "ibc/489C406A3029B50486F991E468CB8A7D5F039757327A40B0684C530BFF96C543",
       "name": "USDC",
       "display": "usdc",
-      "symbol": "USDC",
+      "symbol": "USDC.n",
       "traces": [
         {
           "type": "ibc",
@@ -289,6 +333,105 @@
         "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
       },
       "coingecko_id": "usd-coin"
+    },
+    {
+      "description": "USD Coin issued natively on Injective by Circle",
+      "denom_units": [
+        {
+          "denom": "ibc/873B9E8BAA6E423691F506F6F9AC3151AA390F67D2B655A02EF406175F04FC4F",
+          "exponent": 0
+        },
+        {
+          "denom": "usdc",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/873B9E8BAA6E423691F506F6F9AC3151AA390F67D2B655A02EF406175F04FC4F",
+      "name": "Injective USDC",
+      "display": "usdc",
+      "symbol": "USDC.inj",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a",
+            "channel_id": "channel-490"
+          },
+          "chain": {
+            "channel_id": "channel-5320",
+            "path": "transfer/channel-5320/erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg",
+          "theme": {
+            "circle": true
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/usdc.svg"
+      },
+      "coingecko_id": "usd-coin"
+    },
+    {
+      "description": "Passage (PASG) transferred to Dungeon Chain over IBC.",
+      "denom_units": [
+        {
+          "denom": "ibc/73E558C82602DE116482AD0EFC351A375E7FF7048ED6A2C45F86A0BFE670CD5F",
+          "exponent": 0,
+          "aliases": [
+            "upasg"
+          ]
+        },
+        {
+          "denom": "pasg",
+          "exponent": 6,
+          "aliases": []
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/73E558C82602DE116482AD0EFC351A375E7FF7048ED6A2C45F86A0BFE670CD5F",
+      "name": "Passage",
+      "display": "pasg",
+      "symbol": "PASG",
+      "coingecko_id": "passage",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "passage",
+            "base_denom": "upasg",
+            "channel_id": "channel-13"
+          },
+          "chain": {
+            "channel_id": "channel-5318",
+            "path": "transfer/channel-5318/upasg"
+          }
+        }
+      ],
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "passage",
+            "base_denom": "upasg"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/passage/images/pasg.png"
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/passage/images/pasg.png"
+      }
     }
   ]
 }
