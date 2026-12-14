@@ -1,0 +1,117 @@
+{
+  "$schema": "../chain.schema.json",
+  "chain_name": "aether",
+  "chain_type": "cosmos",
+  "chain_id": "aether-1",
+  "pretty_name": "Aether",
+  "website": "https://explorer.aethchain.org",
+  "description": "Aether is a proof-of-work Cosmos SDK chain: validator seats are earned by native scrypt mining, not stake, and every account signs with ML-DSA-44 (NIST FIPS 204), a post-quantum signature scheme. Wallets that sign only secp256k1 (or ethsecp256k1) cannot sign for Aether accounts; they can still send to aether1 addresses over IBC.",
+  "status": "live",
+  "network_type": "mainnet",
+  "bech32_prefix": "aether",
+  "slip44": 118,
+  "daemon_name": "aetherd",
+  "node_home": "$HOME/.aether",
+  "key_algos": [
+    "mldsa44"
+  ],
+  "fees": {
+    "fee_tokens": [
+      {
+        "denom": "uaeth",
+        "fixed_min_gas_price": 0.0001,
+        "low_gas_price": 0.0001,
+        "average_gas_price": 0.0002,
+        "high_gas_price": 0.0005
+      }
+    ]
+  },
+  "codebase": {
+    "git_repo": "https://github.com/whoyoujoshin/aether",
+    "recommended_version": "v1.0.7",
+    "compatible_versions": [
+      "v1.0.6",
+      "v1.0.7"
+    ],
+    "tag": "v1.0.7",
+    "language": {
+      "type": "go",
+      "version": "1.26"
+    },
+    "binaries": {
+      "linux/amd64": "https://github.com/whoyoujoshin/aether/releases/download/v1.0.7/aether-linux-amd64.tar.gz?checksum=sha256:83d44ec208b85ccbe0427705be3621275be78010e9d5e0f3b33e924e6704ecba",
+      "darwin/amd64": "https://github.com/whoyoujoshin/aether/releases/download/v1.0.7/aether-macos-intel.tar.gz?checksum=sha256:2b9ea1bc4dd8dd3ebd901af9dc11786dc526ffe5c7d2dba8c343aa0440f679b0",
+      "darwin/arm64": "https://github.com/whoyoujoshin/aether/releases/download/v1.0.7/aether-macos-arm64.tar.gz?checksum=sha256:e9feed93e30d7c2912250033607b01fc70aa7efd78effe4106d38314b6d61d5c",
+      "windows/amd64": "https://github.com/whoyoujoshin/aether/releases/download/v1.0.7/aether-windows-amd64.tar.gz?checksum=sha256:71a510f219293dc01c10fd673ffe585f861e9369308c9ff9aa712463fa4ddff0"
+    },
+    "sdk": {
+      "type": "cosmos",
+      "version": "0.50.14"
+    },
+    "consensus": {
+      "type": "cometbft",
+      "version": "0.38.26"
+    },
+    "ibc": {
+      "type": "go",
+      "version": "8.8.0"
+    },
+    "genesis": {
+      "genesis_url": "https://raw.githubusercontent.com/whoyoujoshin/aether/main/mainnet/genesis.json"
+    }
+  },
+  "logo_URIs": {
+    "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/aether/images/aether.png",
+    "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/aether/images/aether.svg"
+  },
+  "images": [
+    {
+      "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/aether/images/aether.png",
+      "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/aether/images/aether.svg",
+      "theme": {
+        "dark_mode": true
+      }
+    }
+  ],
+  "peers": {
+    "persistent_peers": [
+      {
+        "id": "efdb976786d53f350f639e963faa9fc18d4086c8",
+        "address": "seed1.aethchain.org:26656",
+        "provider": "Aether"
+      },
+      {
+        "id": "5c9d635182242bee185bfb582892c29a68770d49",
+        "address": "seed2.aethchain.org:26656",
+        "provider": "Aether"
+      }
+    ]
+  },
+  "apis": {
+    "rpc": [
+      {
+        "address": "https://rpc.aethchain.org",
+        "provider": "Aether"
+      }
+    ],
+    "grpc": [
+      {
+        "address": "grpc.aethchain.org:443",
+        "provider": "Aether"
+      }
+    ]
+  },
+  "explorers": [
+    {
+      "kind": "aether-explorer",
+      "url": "https://explorer.aethchain.org",
+      "tx_page": "https://explorer.aethchain.org/tx/${txHash}",
+      "account_page": "https://explorer.aethchain.org/address/${accountAddress}"
+    }
+  ],
+  "keywords": [
+    "proof-of-work",
+    "post-quantum",
+    "ml-dsa"
+  ]
+}
