@@ -1,0 +1,85 @@
+{
+  "$schema": "../../chain.schema.json",
+  "chain_name": "origintestnet",
+  "status": "live",
+  "network_type": "testnet",
+  "website": "https://uptick.network/",
+  "pretty_name": "Origin Testnet",
+  "chain_type": "cosmos",
+  "chain_id": "origin_1170-3",
+  "bech32_prefix": "uptick",
+  "daemon_name": "uptickd",
+  "node_home": "$HOME/.uptickd",
+  "key_algos": [
+    "ethsecp256k1"
+  ],
+  "slip44": 60,
+  "fees": {
+    "fee_tokens": [
+      {
+        "denom": "auoc",
+        "fixed_min_gas_price": 10000000000,
+        "low_gas_price": 13000000000,
+        "average_gas_price": 16000000000,
+        "high_gas_price": 20000000000
+      }
+    ]
+  },
+  "staking": {
+    "staking_tokens": [
+      {
+        "denom": "auoc"
+      }
+    ]
+  },
+  "codebase": {
+    "git_repo": "https://github.com/UptickNetwork/uptick",
+    "recommended_version": "v0.5.1-t2",
+    "compatible_versions": [
+      "v0.5.1-t2"
+    ],
+    "consensus": {
+      "type": "cometbft",
+      "version": "v0.38.25"
+    },
+    "sdk": {
+      "type": "cosmos",
+      "version": "v0.53.8"
+    }
+  },
+  "peers": {
+    "persistent_peers": [
+      {
+        "id": "cda6bd82e62e8c91b54498d7fbd930b962f1125b",
+        "address": "rpc.origin.uptick.network:10656",
+        "provider": "Uptick"
+      }
+    ]
+  },
+  "apis": {
+    "rpc": [
+      {
+        "address": "https://rpc.origin.uptick.network",
+        "provider": "Uptick"
+      }
+    ],
+    "rest": [
+      {
+        "address": "https://rest.origin.uptick.network",
+        "provider": "Uptick"
+      }
+    ],
+    "evm-http-jsonrpc": [
+      {
+        "address": "https://json-rpc.origin.uptick.network",
+        "provider": "Uptick"
+      }
+    ]
+  },
+  "images": [
+    {
+      "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/uptick/images/uptick.png",
+      "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/uptick/images/uptick.svg"
+    }
+  ]
+}
