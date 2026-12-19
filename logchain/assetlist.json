@@ -1,0 +1,122 @@
+{
+  "$schema": "../assetlist.schema.json",
+  "chain_name": "logchain",
+  "assets": [
+    {
+      "description": "The native staking and gas currency of LOG Chain.",
+      "type_asset": "sdk.coin",
+      "denom_units": [
+        {
+          "denom": "alog",
+          "exponent": 0
+        },
+        {
+          "denom": "LOG",
+          "exponent": 18
+        }
+      ],
+      "base": "alog",
+      "name": "LOG",
+      "display": "LOG",
+      "symbol": "LOG",
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/log-token-256.png"
+      },
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/log-token-256.png"
+        }
+      ],
+      "keywords": [
+        "log",
+        "native",
+        "staking"
+      ]
+    },
+    {
+      "description": "Wrapped LOG (ERC-20) on LOG Chain.",
+      "type_asset": "erc20",
+      "address": "0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584",
+      "denom_units": [
+        {
+          "denom": "0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584",
+          "exponent": 0
+        },
+        {
+          "denom": "wlog",
+          "exponent": 18
+        }
+      ],
+      "base": "0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584",
+      "name": "Wrapped LOG",
+      "display": "wlog",
+      "symbol": "WLOG",
+      "traces": [
+        {
+          "type": "wrapped",
+          "counterparty": {
+            "chain_name": "logchain",
+            "base_denom": "alog"
+          },
+          "chain": {
+            "contract": "0xDEA58ba8D4C6DDdf2795c75aCA45Cf97Df953584"
+          },
+          "provider": "LOG Chain"
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/wlog.png"
+      },
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/wlog.png"
+        }
+      ],
+      "keywords": [
+        "wrapped",
+        "wlog"
+      ]
+    },
+    {
+      "description": "USD Coin bridged via IBC from Injective.",
+      "type_asset": "ics20",
+      "denom_units": [
+        {
+          "denom": "ibc/14769705A983F0CFD52C8574DC283FAA69626BD371C18CCD0F60F1714B1790B8",
+          "exponent": 0
+        },
+        {
+          "denom": "usdc",
+          "exponent": 6
+        }
+      ],
+      "base": "ibc/14769705A983F0CFD52C8574DC283FAA69626BD371C18CCD0F60F1714B1790B8",
+      "name": "USD Coin",
+      "display": "usdc",
+      "symbol": "USDC",
+      "coingecko_id": "usd-coin",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "injective",
+            "base_denom": "erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a",
+            "channel_id": "channel-515"
+          },
+          "chain": {
+            "channel_id": "channel-0",
+            "path": "transfer/channel-0/erc20:0xa00C59fF5a080D2b954d0c75e46E22a0c371235a"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/usdc.png"
+      },
+      "images": [
+        {
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/usdc.png"
+        }
+      ]
+    }
+  ]
+}

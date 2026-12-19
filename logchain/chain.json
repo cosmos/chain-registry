@@ -1,0 +1,111 @@
+{
+  "$schema": "../chain.schema.json",
+  "chain_name": "logchain",
+  "status": "live",
+  "network_type": "mainnet",
+  "website": "https://uselog.xyz/",
+  "pretty_name": "LOG Chain",
+  "chain_type": "cosmos",
+  "chain_id": "logchain-1",
+  "bech32_prefix": "log",
+  "daemon_name": "logd",
+  "node_home": "$HOME/.logd",
+  "key_algos": [
+    "ethsecp256k1"
+  ],
+  "extra_codecs": [
+    "ethermint"
+  ],
+  "slip44": 60,
+  "fees": {
+    "fee_tokens": [
+      {
+        "denom": "alog",
+        "fixed_min_gas_price": 1000000000,
+        "low_gas_price": 1500000000,
+        "average_gas_price": 2500000000,
+        "high_gas_price": 5000000000
+      }
+    ]
+  },
+  "staking": {
+    "staking_tokens": [
+      {
+        "denom": "alog"
+      }
+    ]
+  },
+  "codebase": {
+    "git_repo": "https://github.com/Muiz-Dev/log-chain",
+    "consensus": {
+      "type": "cometbft",
+      "version": "v0.39.0"
+    },
+    "sdk": {
+      "type": "cosmos",
+      "version": "v0.54.3"
+    },
+    "ibc": {
+      "type": "go",
+      "version": "v10.0.0"
+    }
+  },
+  "apis": {
+    "rpc": [
+      {
+        "address": "https://cosmos-rpc.uselog.xyz",
+        "provider": "LOG Chain"
+      }
+    ],
+    "rest": [
+      {
+        "address": "https://api.uselog.xyz",
+        "provider": "LOG Chain"
+      }
+    ],
+    "evm-http-jsonrpc": [
+      {
+        "address": "https://rpc.uselog.xyz",
+        "provider": "LOG Chain"
+      }
+    ],
+    "wss": [
+      {
+        "address": "wss://ws.uselog.xyz",
+        "provider": "LOG Chain"
+      }
+    ]
+  },
+  "explorers": [
+    {
+      "kind": "blockscout",
+      "url": "https://scan.uselog.xyz/",
+      "tx_page": "https://scan.uselog.xyz/tx/${txHash}",
+      "account_page": "https://scan.uselog.xyz/address/${accountAddress}"
+    },
+    {
+      "kind": "ping.pub",
+      "url": "https://cosmos.explorer.uselog.xyz/logchain",
+      "tx_page": "https://cosmos.explorer.uselog.xyz/logchain/tx/${txHash}",
+      "account_page": "https://cosmos.explorer.uselog.xyz/logchain/account/${accountAddress}"
+    },
+    {
+      "kind": "EVM",
+      "url": "https://explorer.uselog.xyz/",
+      "tx_page": "https://explorer.uselog.xyz/tx/${txHash}",
+      "account_page": "https://explorer.uselog.xyz/address/${accountAddress}"
+    }
+  ],
+  "images": [
+    {
+      "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/log.png",
+      "theme": {
+        "circle": true,
+        "dark_mode": true
+      }
+    }
+  ],
+  "logo_URIs": {
+    "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/log.png"
+  }
+}
