@@ -34,28 +34,74 @@
   },
   "codebase": {
     "git_repo": "https://github.com/luxaecosystem/luxa-chain",
-    "recommended_version": "v1.0.0",
+    "recommended_version": "v2.0.0",
     "compatible_versions": [
-      "v1.0.0"
+      "v2.0.0"
     ],
     "genesis": {
       "genesis_url": "https://luxaecosystem.xyz/genesis.json"
     },
     "consensus": {
       "type": "cometbft",
-      "version": "0.38.12"
+      "version": "v0.38.27"
     },
     "sdk": {
       "type": "cosmos",
-      "version": "0.50.10"
+      "version": "v0.50.15"
     },
     "cosmwasm": {
-      "version": "v0.50.0",
+      "version": "v0.54.0",
       "enabled": true
-    }
+    },
+    "ibc": {
+      "type": "go",
+      "version": "v8.8.0"
+    },
+    "binaries": {
+      "linux/amd64": "https://github.com/luxaecosystem/luxa-chain/releases/download/v2.0.0/luxad?checksum=sha256:d217f2ba4081e00729ac7bd9841645b285fe18416e1c66e8a89aadb0e5636e9a"
+    },
+    "versions": [
+      {
+        "name": "v1.0.0",
+        "recommended_version": "v1.0.0",
+        "compatible_versions": [
+          "v1.0.0"
+        ],
+        "next_version_name": "v2.0.0"
+      },
+      {
+        "name": "v2.0.0",
+        "tag": "v2.0.0",
+        "height": 720000,
+        "recommended_version": "v2.0.0",
+        "compatible_versions": [
+          "v2.0.0"
+        ],
+        "consensus": {
+          "type": "cometbft",
+          "version": "v0.38.27"
+        },
+        "sdk": {
+          "type": "cosmos",
+          "version": "v0.50.15"
+        },
+        "cosmwasm": {
+          "version": "v0.54.0",
+          "enabled": true
+        },
+        "ibc": {
+          "type": "go",
+          "version": "v8.8.0"
+        },
+        "binaries": {
+          "linux/amd64": "https://github.com/luxaecosystem/luxa-chain/releases/download/v2.0.0/luxad?checksum=sha256:d217f2ba4081e00729ac7bd9841645b285fe18416e1c66e8a89aadb0e5636e9a"
+        }
+      }
+    ]
   },
   "logo_URIs": {
-    "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png"
+    "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png",
+    "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.svg"
   },
   "peers": {
     "seeds": [],
@@ -74,11 +120,20 @@
         "id": "30456f00780862e116acd607a72af1a09fac0ffd",
         "address": "65.21.234.111:14956",
         "provider": "Vinjan.Inc"
+      },
+      {
+        "id": "1abc4c4a1e5156173880655a1b8cdca1227721d4",
+        "address": "162.250.190.214:29656",
+        "provider": "VickyPulsican"
       }
     ]
   },
   "apis": {
     "rpc": [
+      {
+        "address": "https://rpc.luxaecosystem.xyz",
+        "provider": "LUXA Foundation"
+      },
       {
         "address": "https://luxa-rpc.validatorsg.com",
         "provider": "ValidatorSG"
@@ -88,15 +143,23 @@
         "provider": "OneNov"
       },
       {
-        "address": "https://rpc.nodesafe-app.xyz/luxa/",
+        "address": "https://rpc.nodesafe-app.xyz/luxa",
         "provider": "NodeSafe"
       },
       {
         "address": "https://luxa.rpc.m.anode.team",
         "provider": "AlxVoy ⚡ ANODE.TEAM"
+      },
+      {
+        "address": "https://luxa-rpc.vickypulsican.com",
+        "provider": "VickyPulsican"
       }
     ],
     "rest": [
+      {
+        "address": "https://api.luxaecosystem.xyz",
+        "provider": "LUXA Foundation"
+      },
       {
         "address": "https://luxa-api.validatorsg.com",
         "provider": "ValidatorSG"
@@ -112,6 +175,10 @@
       {
         "address": "https://luxa.api.m.anode.team",
         "provider": "AlxVoy ⚡ ANODE.TEAM"
+      },
+      {
+        "address": "https://luxa-api.vickypulsican.com",
+        "provider": "VickyPulsican"
       }
     ],
     "grpc": [
@@ -126,6 +193,12 @@
     ]
   },
   "explorers": [
+    {
+      "kind": "Scan Explorer",
+      "url": "https://scan.luxaecosystem.xyz",
+      "tx_page": "https://scan.luxaecosystem.xyz/luxa/tx/${txHash}",
+      "account_page": "https://scan.luxaecosystem.xyz/luxa/account/${accountAddress}"
+    },
     {
       "kind": "OneNov Explorer",
       "url": "https://explorer.onenov.xyz/luxa",
@@ -147,6 +220,7 @@
   "images": [
     {
       "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png",
+      "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.svg",
       "theme": {
         "circle": true
       }
