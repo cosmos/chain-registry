@@ -50,7 +50,14 @@
     "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/arkh/images/arkh.png"
   },
   "peers": {
-    "seeds": []
+    "seeds": [],
+    "persistent_peers": [
+      {
+        "id": "799864422fd0b6e4614397ca7417737dc726be39",
+        "address": "arkh.peer.m.anode.team:26866",
+        "provider": "ANODE.TEAM"
+      }
+    ]
   },
   "apis": {
     "rpc": [
@@ -61,18 +68,30 @@
       {
         "address": "http://arkh.rpc.wellnode.net:26657/",
         "provider": "wellnode"
+      },
+      {
+        "address": "https://arkh.rpc.m.anode.team",
+        "provider": "ANODE.TEAM"
       }
     ],
     "rest": [
       {
         "address": "https://arkhadian-mainnet-api.bonynode.online/",
         "provider": "arkhnetwork"
+      },
+      {
+        "address": "https://arkh.api.m.anode.team",
+        "provider": "ANODE.TEAM"
       }
     ],
     "grpc": [
       {
         "address": "https://arkhadian-mainnet-grpc.bonynode.online/",
         "provider": "arkhnetwork"
+      },
+      {
+        "address": "arkh.grpc.m.anode.team:443",
+        "provider": "ANODE.TEAM"
       }
     ]
   },
@@ -81,6 +100,12 @@
       "kind": "BonyNode Explorer",
       "url": "https://explorer.bonynode.online/arkhadian",
       "tx_page": "https://explorer.bonynode.online/arkhadian/tx/${txHash}"
+    },
+    {
+      "kind": "ANODE.TEAM",
+      "url": "https://explorer.anode.team/main/arkh/",
+      "tx_page": "https://explorer.anode.team/main/arkh/tx/${txHash}/",
+      "account_page": "https://explorer.anode.team/main/arkh/account/${accountAddress}/"
     }
   ],
   "images": [
