@@ -30,14 +30,14 @@
   },
   "codebase": {
     "git_repo": "https://github.com/GenesisL1/genesis-crypto",
-    "recommended_version": "v1.6.2",
+    "recommended_version": "v1.6.2.1",
     "compatible_versions": [
-      "v1.6.2"
+      "v1.6.2.1"
     ],
     "binaries": {
-      "linux/amd64": "https://github.com/GenesisL1/genesis-crypto/releases/download/v1.6.2/genesis_1.6.2_Linux_x86_64.tar.gz",
-      "linux/arm64": "https://github.com/GenesisL1/genesis-crypto/releases/download/v1.6.2/genesis_1.6.2_Linux_arm64.tar.gz",
-      "windows/amd64": "https://github.com/GenesisL1/genesis-crypto/releases/download/v1.6.2/genesis_1.6.2_Windows_x86_64.tar.gz"
+      "linux/amd64": "https://github.com/GenesisL1/genesis-crypto/releases/download/v1.6.2.1/genesis_1.6.2.1_Linux_x86_64.tar.gz",
+      "linux/arm64": "https://github.com/GenesisL1/genesis-crypto/releases/download/v1.6.2.1/genesis_1.6.2.1_Linux_arm64.tar.gz",
+      "windows/amd64": "https://github.com/GenesisL1/genesis-crypto/releases/download/v1.6.2.1/genesis_1.6.2.1_Windows_x86_64.tar.gz"
     },
     "genesis": {
       "name": "plan_ethermint",
@@ -47,7 +47,7 @@
       "type": "cosmos",
       "version": "0.50.6"
     },
-    "tag": "v1.6.2"
+    "tag": "v1.6.2.1"
   },
   "logo_URIs": {
     "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/genesisl1/images/l1.png",
@@ -67,6 +67,11 @@
         "id": "36111b4156ace8f1cfa5584c3ccf479de4d94936",
         "address": "65.21.34.226:26656",
         "provider": "GenesisL1"
+      },
+      {
+        "id": "d35391adfd9ed6bd6a93f419d2104c26fceea655",
+        "address": "51.158.253.223:27656",
+        "provider": "LCserve"
       },
       {
         "id": "42239bf8f65906324bd5bca22e2d693c125cc012",
@@ -119,11 +124,6 @@
         "provider": "UTSA"
       },
       {
-        "id": "1d07c049908e614f5d00bf64539581178a2a7f0d",
-        "address": "192.99.5.180:26656",
-        "provider": "genesismint"
-      },
-      {
         "id": "814ad290aae4f10b4764b5d52f1e92d17de4e099",
         "address": "162.250.190.64:36656",
         "provider": "GL1Infra"
@@ -140,6 +140,11 @@
       {
         "address": "https://26657.genesisl1.org",
         "provider": "GenesisL1"
+      },
+      {
+        "address": "https://rpc.lcserve.net",
+        "provider": "LCserve",
+        "archive": true
       },
       {
         "address": "https://rpc.gl1infra.online",
@@ -160,6 +165,15 @@
         "provider": "GenesisL1"
       },
       {
+        "address": "https://api1.lcserve.org",
+        "provider": "LCserve"
+      },
+      {
+        "address": "https://lcd.lcserve.net",
+        "provider": "LCserve",
+        "archive": true
+      },
+      {
         "address": "https://api.gl1infra.online",
         "provider": "GL1Infra"
       },
@@ -174,6 +188,11 @@
         "provider": "GenesisL1"
       },
       {
+        "address": "https://evm.lcserve.net",
+        "provider": "LCserve",
+        "archive": true
+      },
+      {
         "address": "https://evm.gl1infra.online",
         "provider": "GL1Infra"
       },
@@ -184,8 +203,9 @@
     ],
     "grpc": [
       {
-        "address": "https://grpc.lcserve.net",
-        "provider": "LCserve"
+        "address": "grpc.lcserve.net:10090",
+        "provider": "LCserve",
+        "archive": true
       },
       {
         "address": "https://grpc.vicky.gl1infra.online",
@@ -223,6 +243,11 @@
       "account_page": "https://exp.utsa.tech/genesis/account/${accountAddress}"
     },
     {
+      "kind": "UTSA",
+      "url": "https://explorer.utsa.tech/networks/genesisl1-mainnet",
+      "tx_page": "https://explorer.utsa.tech/networks/genesisl1-mainnet/transactions/${txHash}"
+    },
+    {
       "kind": "ping.pub",
       "url": "https://explorer.stavr.tech/Genesisl1",
       "tx_page": "https://explorer.stavr.tech/Genesisl1/tx/${txHash}",
@@ -233,6 +258,10 @@
       "url": "https://atomscan.com/genesisl1",
       "tx_page": "https://atomscan.com/genesisl1/transactions/${txHash}",
       "account_page": "https://atomscan.com/genesisl1/accounts/${accountAddress}"
+    },
+    {
+      "kind": "Anode",
+      "url": "https://explorer.anode.team/main/genesisl1"
     }
   ],
   "images": [
