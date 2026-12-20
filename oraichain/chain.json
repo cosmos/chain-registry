@@ -124,6 +124,11 @@
         "id": "ade4d8bc8cbe014af6ebdf3cb7b1e9ad36f412c0",
         "address": "seeds.polkachu.com:23356",
         "provider": "Polkachu"
+      },
+      {
+        "id": "97233ac290dbfe679f40b4ed7be457720eabee6a",
+        "address": "oraichain-seed.kynraze.com:46661",
+        "provider": "Kynraze"
       }
     ],
     "persistent_peers": [
@@ -216,6 +221,10 @@
       {
         "address": "https://orai-rpc.polkachu.com:443",
         "provider": "Polkachu"
+      },
+      {
+        "address": "https://oraichain-rpc.kynraze.com",
+        "provider": "Kynraze"
       }
     ],
     "rest": [
@@ -258,6 +267,10 @@
       {
         "address": "https://orai-api.polkachu.com",
         "provider": "Polkachu"
+      },
+      {
+        "address": "https://oraichain-api.kynraze.com",
+        "provider": "Kynraze"
       }
     ],
     "grpc": [
@@ -300,19 +313,24 @@
       {
         "address": "orai-grpc.polkachu.com:23390",
         "provider": "Polkachu"
+      },
+      {
+        "address": "oraichain-grpc.kynraze.com:443",
+        "provider": "Kynraze"
       }
     ]
   },
   "explorers": [
     {
+      "kind": "Mintscan",
+      "url": "https://mintscan.io/oraichain/",
+      "tx_page": "https://mintscan.io/oraichain/tx/${txHash}",
+      "account_page": "https://mintscan.io/oraichain/address/${accountAddress}"
+    },
+    {
       "kind": "oraiscan",
       "url": "https://scan.orai.io",
       "tx_page": "https://scan.orai.io/txs/${txHash}"
-    },
-    {
-      "kind": "Nodine Explorer",
-      "url": "https://explorer.co.id/orai",
-      "tx_page": "https://explorer.co.id/orai/tx/${txHash}"
     },
     {
       "kind": "Blockval Explorer",
@@ -324,12 +342,6 @@
       "url": "https://atomscan.com/orai",
       "tx_page": "https://atomscan.com/orai/transactions/${txHash}",
       "account_page": "https://atomscan.com/orai/accounts/${accountAddress}"
-    },
-    {
-      "kind": "staking-explorer.com",
-      "url": "https://staking-explorer.com/explorer/oraichain",
-      "tx_page": "https://staking-explorer.com/transaction.php?chain=oraichain&tx=${txHash}",
-      "account_page": "https://staking-explorer.com/account.php?chain=oraichain&addr=${accountAddress}"
     },
     {
       "kind": "KonsorTech Explorer",
@@ -354,6 +366,12 @@
       "url": "https://mainnet.itrocket.net/oraichain",
       "tx_page": "https://mainnet.itrocket.net/oraichain/tx/${txHash}",
       "account_page": "https://mainnet.itrocket.net/oraichain/account/${accountAddress}"
+    },
+    {
+      "kind": "moon-runners",
+      "url": "https://moon-runners.net/oraichain/mainnet",
+      "tx_page": "https://moon-runners.net/oraichain/mainnet/finder?search=${txHash}",
+      "account_page": "https://moon-runners.net/oraichain/mainnet/finder?search=${accountAddress}"
     }
   ],
   "images": [
@@ -373,6 +391,16 @@
       "compression": "lz4",
       "checksum_available": false,
       "provider": "Polkachu"
+    },
+    {
+      "url": "https://snapshot.kynraze.com/oraichain/oraichain_latest.tar.zst",
+      "latest_url": "https://snapshot.kynraze.com/oraichain/oraichain_latest.tar.zst",
+      "type": "pruned",
+      "db_backend": "goleveldb",
+      "frequency": "every 30m",
+      "compression": "zstd",
+      "checksum_available": true,
+      "provider": "Kynraze"
     }
   ]
 }

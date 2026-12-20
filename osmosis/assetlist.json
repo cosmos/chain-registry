@@ -1444,7 +1444,8 @@
       "coingecko_id": "sentinel"
     },
     {
-      "description": "The IRIS token is the native governance token for the IrisNet chain.",
+      "description": "Deprecated: IRIS voucher from the halted irishub-1 chain (transfer/channel-6/uiris), no longer redeemable. This denom also carries about 455 billion IRIS from the exploit; use the irishub-2 compensation voucher instead.",
+      "deprecated": true,
       "denom_units": [
         {
           "denom": "ibc/7C4D60AA95E5A7558B0A364860979CA34B7FF8AAF255B87AF9E879374470CEC0",
@@ -1454,20 +1455,20 @@
           ]
         },
         {
-          "denom": "iris",
+          "denom": "oldiris",
           "exponent": 6
         }
       ],
       "type_asset": "ics20",
       "base": "ibc/7C4D60AA95E5A7558B0A364860979CA34B7FF8AAF255B87AF9E879374470CEC0",
       "name": "IRISnet",
-      "display": "iris",
-      "symbol": "IRIS",
+      "display": "oldiris",
+      "symbol": "OLDIRIS",
       "traces": [
         {
           "type": "ibc",
           "counterparty": {
-            "chain_name": "irisnet",
+            "chain_name": "irisnet1",
             "base_denom": "uiris",
             "channel_id": "channel-3"
           },
@@ -1484,14 +1485,62 @@
       "images": [
         {
           "image_sync": {
+            "chain_name": "irisnet1",
+            "base_denom": "uiris"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.png",
+          "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.svg"
+        }
+      ]
+    },
+    {
+      "description": "The IRIS compensation voucher issued on irishub-2 (1:1 for pre-attack Osmosis holdings at height 71034265).",
+      "denom_units": [
+        {
+          "denom": "ibc/E56531F1D827F47AB2BE539DBF37A71715F856D964C1F4C385E3755D27A23E4D",
+          "exponent": 0,
+          "aliases": [
+            "uiris"
+          ]
+        },
+        {
+          "denom": "iris",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/E56531F1D827F47AB2BE539DBF37A71715F856D964C1F4C385E3755D27A23E4D",
+      "name": "IRISnet",
+      "display": "iris",
+      "symbol": "IRIS",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "irisnet",
+            "base_denom": "uiris",
+            "channel_id": "channel-0"
+          },
+          "chain": {
+            "channel_id": "channel-111109",
+            "path": "transfer/channel-111109/uiris"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.png",
+        "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.svg"
+      },
+      "images": [
+        {
+          "image_sync": {
             "chain_name": "irisnet",
             "base_denom": "uiris"
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/irisnet/images/iris.svg"
         }
-      ],
-      "coingecko_id": "iris-network"
+      ]
     },
     {
       "description": "IOV coin is the token for the Starname (IOV) Asset Name Service",
@@ -2894,8 +2943,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/images/neta.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/juno/images/neta.svg"
         }
-      ],
-      "coingecko_id": "neta"
+      ]
     },
     {
       "description": "The INJ token is the native governance token for the Injective chain.",
@@ -4090,8 +4138,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/kava/images/hard.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/kava/images/hard.svg"
         }
-      ],
-      "coingecko_id": "kava-lend"
+      ]
     },
     {
       "description": "Governance token of Kava Swap Protocol",
@@ -6648,8 +6695,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/comdex/images/cmst.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/comdex/images/cmst.svg"
         }
-      ],
-      "coingecko_id": "composite"
+      ]
     },
     {
       "description": "The native EVM, governance and staking token of the Imversed",
@@ -9232,8 +9278,7 @@
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/shd.png",
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/secretnetwork/images/shd.svg"
         }
-      ],
-      "coingecko_id": "shade-protocol"
+      ]
     },
     {
       "description": "The native token of Bluzelle",
@@ -14448,8 +14493,7 @@
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/images/astro.png"
         }
-      ],
-      "coingecko_id": "astroport-fi"
+      ]
     },
     {
       "description": "A clan of 11y bad kids crafting chaos on the Cosmos eco. One bad memecoin to rule them all  $BADKID. Airdropped to Badkids NFT holders and $STARS stakers. It's so bad, your wallet's throwing a tantrum for it.",
@@ -16201,8 +16245,7 @@
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/images/astro.png"
         }
-      ],
-      "coingecko_id": "astroport-fi"
+      ]
     },
     {
       "description": "Astroport is a neutral marketplace where anyone, from anywhere in the galaxy, can dock to trade their wares.",
@@ -19558,8 +19601,7 @@
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/routerchain/images/router.svg",
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/routerchain/images/router.png"
         }
-      ],
-      "coingecko_id": "router-protocol-2"
+      ]
     },
     {
       "description": "An alloy of OP asset variants on Osmosis.",
@@ -20648,8 +20690,7 @@
           },
           "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/andromeda/images/andromeda-logo.png"
         }
-      ],
-      "coingecko_id": "andromeda-2"
+      ]
     },
     {
       "description": "Chain-key Bitcoin bridged via Omnity Network.",
@@ -22535,8 +22576,7 @@
           },
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/neutron/images/dATOM.svg"
         }
-      ],
-      "coingecko_id": "drop-staked-atom"
+      ]
     },
     {
       "description": "The Sherpa memecoin",
@@ -28007,7 +28047,6 @@
       "name": "GRDX",
       "display": "GRDX",
       "symbol": "GRDX",
-      "coingecko_id": "garudax",
       "socials": {
         "website": "https://garuda-defi.org/",
         "x": "https://x.com/garuda_defi"
@@ -28380,7 +28419,8 @@
       }
     },
     {
-      "description": "pARTy (ART) - where art meets party in the interchain. A fair-launched community art token minted natively on Cosmos Hub via tokenfactory.",
+      "description": "pARTy (ART) - where art meets Cosmos. A fair-launched community token minted natively on Cosmos Hub and used for trading art on inscription.zone",
+      "extended_description": "ART is the main token of pARTy, a project that promotes art in Cosmos and was founded by one of the largest Cosmos art collectors - mosquito. ART token is used for one of pARTy's products - an inscription marketplace. Inscription.zone is a platform for permanent on-chain art inscriptions on the Cosmos Hub. The token is used as the currency to mint and trade artworks.\n\nThe max supply of ART is 2,541. The supply is held in the project's vault and is released through smart-contract staking to holders of pARTy NFT collections. 1% of IZ trading volume is burned. No token supply was assigned to the team and no NFTs were airdropped to anyone, the funds from NFT sales were transferred to artists who participated in pARTy collections. The main website for pARTy (pic.zone) includes our own ART token explorer with many stats. The ecosystem includes also cosmos.zone portal, a place which works as an encyclopedia for Cosmos art with live chat and analytics. On top of this pARTy is running pARTy TV - a Youtube channel for Cosmos art featuring news, reviews and interviews.",
       "denom_units": [
         {
           "denom": "ibc/7D72341AF4AB0B2975BF933A425B81DAC2C940E50E7549207E2B3C6B14A9DAB2",
@@ -28556,6 +28596,106 @@
             "base_denom": "ibc/1568B2266E9CF742A068567F052D6057366121943C61F62D82518AEEC4C07C7F"
           },
           "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/_non-cosmos/ethereum/images/wsteth.svg"
+        }
+      ]
+    },
+    {
+      "description": "The native sovereign currency and governance token of the LUXA Layer 1 blockchain.",
+      "denom_units": [
+        {
+          "denom": "ibc/8965A5F178427372659F3DD28D1F40770A905038A48DFB5D9C3800A5D81BE5DD",
+          "exponent": 0,
+          "aliases": [
+            "uluxa"
+          ]
+        },
+        {
+          "denom": "LUXA",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/8965A5F178427372659F3DD28D1F40770A905038A48DFB5D9C3800A5D81BE5DD",
+      "name": "LUXA",
+      "display": "LUXA",
+      "symbol": "LUXA",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "luxa",
+            "base_denom": "uluxa",
+            "channel_id": "channel-1"
+          },
+          "chain": {
+            "channel_id": "channel-111100",
+            "path": "transfer/channel-111100/uluxa"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "luxa",
+            "base_denom": "uluxa"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/luxa.png",
+          "theme": {
+            "circle": true
+          }
+        }
+      ]
+    },
+    {
+      "description": "The utility and energy token of the LUXA Network ecosystem.",
+      "denom_units": [
+        {
+          "denom": "ibc/542571FE2192CC1A704752965330FE63DAE9BA85E1B9E6E9B79912F62E1A2203",
+          "exponent": 0,
+          "aliases": [
+            "ushard"
+          ]
+        },
+        {
+          "denom": "SHARD",
+          "exponent": 6
+        }
+      ],
+      "type_asset": "ics20",
+      "base": "ibc/542571FE2192CC1A704752965330FE63DAE9BA85E1B9E6E9B79912F62E1A2203",
+      "name": "LUXA Shard",
+      "display": "SHARD",
+      "symbol": "SHARD",
+      "traces": [
+        {
+          "type": "ibc",
+          "counterparty": {
+            "chain_name": "luxa",
+            "base_denom": "ushard",
+            "channel_id": "channel-1"
+          },
+          "chain": {
+            "channel_id": "channel-111100",
+            "path": "transfer/channel-111100/ushard"
+          }
+        }
+      ],
+      "logo_URIs": {
+        "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.png"
+      },
+      "images": [
+        {
+          "image_sync": {
+            "chain_name": "luxa",
+            "base_denom": "ushard"
+          },
+          "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/luxa/images/ushard.png",
+          "theme": {
+            "circle": true
+          }
         }
       ]
     }

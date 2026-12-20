@@ -11,25 +11,32 @@
   "daemon_name": "zigchaind",
   "node_home": "$HOME/.zigchain",
   "key_algos": [
+    "ethsecp256k1",
     "secp256k1"
   ],
-  "slip44": 118,
+  "extra_codecs": [
+    "ethermint"
+  ],
+  "slip44": 60,
+  "alternative_slip44s": [
+    118
+  ],
   "description": "ZIGChain (ZIG) is a Layer 1 blockchain focused on unlocking financial opportunities for everyone - regardless of their income, location, or level of knowledge.",
   "fees": {
     "fee_tokens": [
       {
-        "denom": "uzig",
-        "fixed_min_gas_price": 0.0025,
-        "low_gas_price": 0.0025,
-        "average_gas_price": 0.025,
-        "high_gas_price": 0.05
+        "denom": "azig",
+        "fixed_min_gas_price": 2500000000,
+        "low_gas_price": 2500000000,
+        "average_gas_price": 25000000000,
+        "high_gas_price": 50000000000
       }
     ]
   },
   "staking": {
     "staking_tokens": [
       {
-        "denom": "uzig"
+        "denom": "azig"
       }
     ],
     "lock_duration": {
@@ -38,38 +45,38 @@
   },
   "codebase": {
     "git_repo": "https://github.com/ZIGChain/zigchain",
-    "recommended_version": "4.1.0",
+    "recommended_version": "6.3.0",
     "compatible_versions": [
-      "4.1.0"
+      "6.3.0"
     ],
     "consensus": {
       "type": "cometbft",
-      "version": "0.38.21"
+      "version": "0.38.27"
     },
     "sdk": {
       "type": "cosmos",
-      "version": "0.53.5"
+      "version": "0.53.9"
     },
     "ibc": {
       "type": "go",
-      "version": "10.1.1"
+      "version": "10.5.0"
     },
     "cosmwasm": {
-      "version": "0.55.1",
+      "version": "0.60.11",
       "enabled": true
     },
     "genesis": {
       "genesis_url": "https://github.com/ZIGChain/networks/raw/main/zigchain-1/genesis.json"
     },
     "binaries": {
-      "linux/amd64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/binaries/zigchaind-v4.1.0-linux-amd64.tar.gz?checksum=sha256:1a64152e48fb25c990bfcf52c0578171137470b78a79859e3c861714e099cd5e",
-      "darwin/amd64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/binaries/zigchaind-v4.1.0-darwin-amd64.tar.gz?checksum=sha256:adb639e7e1496ec30de54f7dbcd8a8110548b95ca3b3b1d20ca65ec4ad2bfaa0",
-      "darwin/arm64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/binaries/zigchaind-v4.1.0-darwin-arm64.tar.gz?checksum=sha256:a27cb748c8b4c90724378109e518fd730f8471d9e28fbea56bb963b3757fd6da"
+      "linux/amd64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/binaries/v6.3.0/zigchaind-v6.3.0-linux-amd64.tar.gz?checksum=sha256:555daab34073fa8dd69f1e6b21dbc8458bdd983fe17a27e60d5ef5dcec2ee94e",
+      "darwin/amd64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/binaries/v6.3.0/zigchaind-v6.3.0-darwin-amd64.tar.gz?checksum=sha256:51893df5a92ecc1391ae56b6a2c6be05ccc164c55bc7ebec020b603697ec59e1",
+      "darwin/arm64": "https://github.com/ZIGChain/networks/raw/refs/heads/main/binaries/v6.3.0/zigchaind-v6.3.0-darwin-arm64.tar.gz?checksum=sha256:38ce6e42a523d21b70509455836da8fc7613f5eecee4c286c74eba8ba9782576"
     },
-    "tag": "v4.1.0",
+    "tag": "v6.3.0",
     "language": {
       "type": "go",
-      "version": "1.25.9"
+      "version": "1.26.12"
     }
   },
   "logo_URIs": {
@@ -181,9 +188,21 @@
         "address": "grpc.zigchain.nodestake.org:443",
         "provider": "NodeStake"
       }
+    ],
+    "evm-http-jsonrpc": [
+      {
+        "address": "https://public-zigchain-evm-rpc.numia.xyz",
+        "provider": "Numia"
+      }
     ]
   },
   "explorers": [
+    {
+      "kind": "Mintscan",
+      "url": "https://mintscan.io/zigchain/",
+      "tx_page": "https://mintscan.io/zigchain/tx/${txHash}",
+      "account_page": "https://mintscan.io/zigchain/address/${accountAddress}"
+    },
     {
       "kind": "range",
       "url": "https://app.range.org/address/zigchain/zigchain",
@@ -213,7 +232,8 @@
     "zigchain",
     "rwa",
     "wealth generation infrastructure",
-    "wasm"
+    "wasm",
+    "evm"
   ],
   "snapshots": [
     {

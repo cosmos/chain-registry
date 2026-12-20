@@ -34,21 +34,22 @@
   },
   "codebase": {
     "git_repo": "https://github.com/celestiaorg/celestia-app",
-    "recommended_version": "v9.0.6-mocha",
+    "recommended_version": "v10.5.0-mocha",
     "compatible_versions": [
-      "v9.0.6-mocha"
+      "v10.4.0-mocha",
+      "v10.5.0-mocha"
     ],
     "binaries": {
-      "linux/amd64": "https://github.com/celestiaorg/celestia-app/releases/download/v9.0.6-mocha/celestia-app_Linux_x86_64.tar.gz",
-      "linux/arm64": "https://github.com/celestiaorg/celestia-app/releases/download/v9.0.6-mocha/celestia-app_Linux_arm64.tar.gz",
-      "darwin/amd64": "https://github.com/celestiaorg/celestia-app/releases/download/v9.0.6-mocha/celestia-app_Darwin_x86_64.tar.gz",
-      "darwin/arm64": "https://github.com/celestiaorg/celestia-app/releases/download/v9.0.6-mocha/celestia-app_Darwin_arm64.tar.gz"
+      "linux/amd64": "https://github.com/celestiaorg/celestia-app/releases/download/v10.5.0-mocha/celestia-app_Linux_x86_64.tar.gz",
+      "linux/arm64": "https://github.com/celestiaorg/celestia-app/releases/download/v10.5.0-mocha/celestia-app_Linux_arm64.tar.gz",
+      "darwin/amd64": "https://github.com/celestiaorg/celestia-app/releases/download/v10.5.0-mocha/celestia-app_Darwin_x86_64.tar.gz",
+      "darwin/arm64": "https://github.com/celestiaorg/celestia-app/releases/download/v10.5.0-mocha/celestia-app_Darwin_arm64.tar.gz"
     },
     "consensus": {
       "type": "cometbft",
-      "version": "v0.40.8",
+      "version": "v0.42.3",
       "repo": "https://github.com/celestiaorg/celestia-core",
-      "tag": "v0.40.8"
+      "tag": "v0.42.3"
     },
     "genesis": {
       "genesis_url": "https://raw.githubusercontent.com/celestiaorg/networks/master/mocha-5/genesis.json"
@@ -56,8 +57,8 @@
     "sdk": {
       "type": "cosmos",
       "repo": "https://github.com/celestiaorg/cosmos-sdk",
-      "version": "v0.52.8",
-      "tag": "v0.52.8"
+      "version": "v0.52.12",
+      "tag": "v0.52.12"
     },
     "ibc": {
       "type": "go",
@@ -76,6 +77,17 @@
         "id": "b402fe40f3474e9e208840702e1b7aa37f2edc4b",
         "address": "celestia-testnet-seed.itrocket.net:14656",
         "provider": "itrocket"
+      },
+      {
+        "id": "f204e31fc7fe9dfca764ba7b09c14cbcfe638848",
+        "address": "celestia-mocha-seed.kynraze.com:46657",
+        "provider": "Kynraze"
+      }
+    ],
+    "persistent_peers": [
+      {
+        "id": "2481dbc3cc64ed023decc598dcb6be9206511fae",
+        "address": "65.109.93.124:28656"
       }
     ]
   },
@@ -100,6 +112,14 @@
       {
         "address": "https://mocha5.celestia.rpc.cumulo.me",
         "provider": "Cumulo"
+      },
+      {
+        "address": "https://celestia-testnet-rpc.crouton.digital",
+        "provider": "Crouton Digital"
+      },
+      {
+        "address": "https://celestia-testnet-rpc.kynraze.com",
+        "provider": "Kynraze"
       }
     ],
     "rest": [
@@ -122,6 +142,14 @@
       {
         "address": "https://mocha5.celestia.api.cumulo.me",
         "provider": "Cumulo"
+      },
+      {
+        "address": "https://celestia-testnet-api.crouton.digital",
+        "provider": "Crouton Digital"
+      },
+      {
+        "address": "https://celestia-testnet-api.kynraze.com",
+        "provider": "Kynraze"
       }
     ],
     "grpc": [
@@ -144,6 +172,14 @@
       {
         "address": "https://mocha5.celestia.grpc.cumulo.me",
         "provider": "Cumulo"
+      },
+      {
+        "address": "celestia-testnet-grpc.crouton.digital:28690",
+        "provider": "Crouton Digital"
+      },
+      {
+        "address": "celestia-testnet-grpc.kynraze.com:443",
+        "provider": "Kynraze"
       }
     ],
     "wss": [
@@ -153,6 +189,24 @@
       }
     ]
   },
+  "snapshots": [
+    {
+      "provider": "Crouton Digital",
+      "url": "https://storage.crouton.digital/testnet/celestia/snapshots/celestia_latest.tar.lz4",
+      "type": "pruned",
+      "compression": "lz4"
+    },
+    {
+      "url": "https://snapshot.kynraze.com/testnet/celestia/celestia_latest.tar.lz4",
+      "latest_url": "https://snapshot.kynraze.com/testnet/celestia/celestia_latest.tar.lz4",
+      "type": "pruned",
+      "db_backend": "pebbledb",
+      "frequency": "every 30m",
+      "compression": "lz4",
+      "checksum_available": true,
+      "provider": "Kynraze"
+    }
+  ],
   "explorers": [
     {
       "kind": "Valopers",
@@ -164,6 +218,30 @@
       "kind": "NodeStake Explorer",
       "url": "https://explorer.nodestake.org/celestia-testnet",
       "tx_page": "https://explorer.nodestake.org/celestia-testnet/tx/${txHash}"
+    },
+    {
+      "kind": "Crouton Digital",
+      "url": "https://explorer.crouton.digital/testnets/celestia/overview",
+      "tx_page": "https://explorer.crouton.digital/testnets/celestia/transactions/${txHash}",
+      "account_page": "https://explorer.crouton.digital/testnets/celestia/account/${accountAddress}"
+    },
+    {
+      "kind": "BitBasic",
+      "url": "https://bitbasic.com/celestia-mocha",
+      "tx_page": "https://bitbasic.com/celestia-mocha/tx/${txHash}",
+      "account_page": "https://bitbasic.com/celestia-mocha/accounts/${accountAddress}",
+      "validator_page": "https://bitbasic.com/celestia-mocha/validators/${validatorAddress}",
+      "proposal_page": "https://bitbasic.com/celestia-mocha/proposals/${proposalId}",
+      "block_page": "https://bitbasic.com/celestia-mocha/blocks/${blockHeight}"
+    },
+    {
+      "kind": "Kynraze Explorer",
+      "url": "https://explorer.kynraze.com/celestia-testnet",
+      "tx_page": "https://explorer.kynraze.com/celestia-testnet/tx/${txHash}",
+      "account_page": "https://explorer.kynraze.com/celestia-testnet/account/${accountAddress}",
+      "validator_page": "https://explorer.kynraze.com/celestia-testnet/validators/${validatorAddress}",
+      "proposal_page": "https://explorer.kynraze.com/celestia-testnet/gov/${proposalId}",
+      "block_page": "https://explorer.kynraze.com/celestia-testnet/blocks/${blockHeight}"
     }
   ]
 }
