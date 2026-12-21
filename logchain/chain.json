@@ -36,10 +36,9 @@
     ]
   },
   "codebase": {
-    "git_repo": "https://github.com/Muiz-Dev/log-chain",
     "consensus": {
       "type": "cometbft",
-      "version": "v0.39.0"
+      "version": "v0.39.3"
     },
     "sdk": {
       "type": "cosmos",
@@ -47,7 +46,16 @@
     },
     "ibc": {
       "type": "go",
-      "version": "v10.0.0"
+      "version": "v11.0.0"
+    },
+    "recommended_version": "logd-0.2.0-restored-2026-12-18",
+    "compatible_versions": [
+      "logd-0.2.0-restored-2026-12-18"
+    ],
+    "tag": "logd-0.2.0-restored-2026-12-18",
+    "genesis": {
+      "genesis_url": "https://cosmos-rpc.uselog.xyz/genesis",
+      "name": "genesis.json"
     }
   },
   "apis": {
@@ -71,7 +79,7 @@
     ],
     "wss": [
       {
-        "address": "wss://ws.uselog.xyz",
+        "address": "wss://cosmos-rpc.uselog.xyz/websocket",
         "provider": "LOG Chain"
       }
     ]
@@ -98,14 +106,19 @@
   ],
   "images": [
     {
-      "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/log.png",
-      "theme": {
-        "circle": true,
-        "dark_mode": true
-      }
+      "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/log.png"
     }
   ],
   "logo_URIs": {
     "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/logchain/images/log.png"
+  },
+  "peers": {
+    "persistent_peers": [
+      {
+        "id": "a02c217d60198ad54993f64d01336417750ffc74",
+        "address": "51.21.64.41:26656",
+        "provider": "LOG Chain"
+      }
+    ]
   }
 }
