@@ -1,0 +1,107 @@
+{
+  "$schema": "../chain.schema.json",
+  "chain_name": "m2coin",
+  "chain_type": "cosmos",
+  "status": "live",
+  "network_type": "mainnet",
+  "website": "https://m2coin.org",
+  "pretty_name": "M2 Coin",
+  "chain_id": "metrochain-1",
+  "bech32_prefix": "m2",
+  "daemon_name": "metrochaind",
+  "node_home": "$HOME/.metrochain",
+  "key_algos": [
+    "secp256k1"
+  ],
+  "slip44": 118,
+  "fees": {
+    "fee_tokens": [
+      {
+        "denom": "um2",
+        "fixed_min_gas_price": 4,
+        "low_gas_price": 4,
+        "average_gas_price": 5,
+        "high_gas_price": 6
+      }
+    ]
+  },
+  "staking": {
+    "staking_tokens": [
+      {
+        "denom": "um2"
+      }
+    ],
+    "lock_duration": {
+      "time": "1814400s"
+    }
+  },
+  "codebase": {
+    "sdk": {
+      "type": "cosmos",
+      "version": "0.50.14"
+    },
+    "consensus": {
+      "type": "cometbft",
+      "version": "0.38.17"
+    },
+    "binaries": {
+      "linux/amd64": "https://m2coin.org/descargas/metrochaind?checksum=sha256:0b53b69d811c96d278ccb316d16955b682b2de20d6391e021e6851e07cea6484"
+    },
+    "genesis": {
+      "genesis_url": "https://m2coin.org/descargas/genesis.json"
+    }
+  },
+  "images": [
+    {
+      "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/m2coin/images/m2coin.png",
+      "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/m2coin/images/m2coin.svg",
+      "theme": {
+        "primary_color_hex": "#F7931A"
+      }
+    }
+  ],
+  "logo_URIs": {
+    "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/m2coin/images/m2coin.png",
+    "svg": "https://raw.githubusercontent.com/cosmos/chain-registry/master/m2coin/images/m2coin.svg"
+  },
+  "peers": {
+    "seeds": [],
+    "persistent_peers": [
+      {
+        "id": "430382ca40f064fd662e4a601b2ed4732cff05f0",
+        "address": "159.173.80.56:26656",
+        "provider": "M2 Coin"
+      }
+    ]
+  },
+  "apis": {
+    "rpc": [
+      {
+        "address": "https://m2coin.org/rpc",
+        "provider": "M2 Coin"
+      },
+      {
+        "address": "https://nodo2.m2coin.org/rpc",
+        "provider": "M2 Coin"
+      }
+    ],
+    "rest": [
+      {
+        "address": "https://m2coin.org",
+        "provider": "M2 Coin"
+      },
+      {
+        "address": "https://nodo2.m2coin.org",
+        "provider": "M2 Coin"
+      }
+    ]
+  },
+  "explorers": [
+    {
+      "kind": "M2 Coin Explorer",
+      "url": "https://m2coin.org/explorador",
+      "tx_page": "https://m2coin.org/explorador/${txHash}",
+      "account_page": "https://m2coin.org/explorador/${accountAddress}"
+    }
+  ]
+}
