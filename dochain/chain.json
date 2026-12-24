@@ -1,0 +1,116 @@
+{
+  "$schema": "../chain.schema.json",
+  "chain_name": "dochain",
+  "chain_type": "cosmos",
+  "chain_id": "Do-Chain",
+  "pretty_name": "Do-Chain",
+  "website": "https://www.do-chain.com",
+  "status": "live",
+  "network_type": "mainnet",
+  "bech32_prefix": "do",
+  "bech32_config": {
+    "bech32PrefixAccAddr": "do",
+    "bech32PrefixAccPub": "dopub",
+    "bech32PrefixValAddr": "dovaloper",
+    "bech32PrefixValPub": "dovaloperpub",
+    "bech32PrefixConsAddr": "dovalcons",
+    "bech32PrefixConsPub": "dovalconspub"
+  },
+  "daemon_name": "dochaind",
+  "node_home": "$HOME/.do",
+  "key_algos": [
+    "secp256k1"
+  ],
+  "slip44": 888,
+  "fees": {
+    "fee_tokens": [
+      {
+        "denom": "udo",
+        "fixed_min_gas_price": 10000000,
+        "low_gas_price": 10000000,
+        "average_gas_price": 10000000,
+        "high_gas_price": 25000000
+      }
+    ]
+  },
+  "staking": {
+    "staking_tokens": [
+      {
+        "denom": "udo"
+      }
+    ]
+  },
+  "codebase": {
+    "git_repo": "https://github.com/Do-Chain/dochaind-releases",
+    "recommended_version": "v37-evm-fee",
+    "compatible_versions": [
+      "v37-evm-fee"
+    ],
+    "tag": "v37-evm-fee",
+    "language": {
+      "type": "go",
+      "version": "1.27.4"
+    },
+    "binaries": {
+      "linux/amd64": "https://www.do-chain.com/binaries/v37-evm-fee/dochaind?checksum=sha256:0a2a41f7f0b6f869aedbd2bbbd3f767647319595c1cb488619ab3dd70a180753"
+    },
+    "sdk": {
+      "type": "cosmos",
+      "version": "v0.55.2"
+    },
+    "consensus": {
+      "type": "cometbft",
+      "version": "v0.39.0"
+    },
+    "cosmwasm": {
+      "enabled": true,
+      "version": "v0.70.4"
+    },
+    "ibc": {
+      "type": "go",
+      "version": "v11.2.0",
+      "ics_enabled": [
+        "ics20-1"
+      ]
+    },
+    "genesis": {
+      "genesis_url": "https://www.do-chain.com/genesis.json"
+    }
+  },
+  "images": [
+    {
+      "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dochain/images/dochain.png"
+    }
+  ],
+  "logo_URIs": {
+    "png": "https://raw.githubusercontent.com/cosmos/chain-registry/master/dochain/images/dochain.png"
+  },
+  "description": "Do-Chain is a Cosmos SDK chain with native DO and DODx assets, CosmWasm support, DODEX contracts, IBC transfer channels, oracle functionality, and Do-Chain public RPC, REST, and gRPC endpoints.",
+  "apis": {
+    "rpc": [
+      {
+        "address": "https://www.do-chain.com/rpc",
+        "provider": "Do Foundation"
+      }
+    ],
+    "rest": [
+      {
+        "address": "https://www.do-chain.com/lcd",
+        "provider": "Do Foundation"
+      }
+    ],
+    "grpc": [
+      {
+        "address": "grpc.do-chain.com:443",
+        "provider": "Do Foundation"
+      }
+    ]
+  },
+  "keywords": [
+    "dochain",
+    "do",
+    "cosmos",
+    "cosmwasm",
+    "dodex"
+  ]
+}
