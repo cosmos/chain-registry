@@ -802,7 +802,7 @@ high_gas_price >= average_gas_price >= low_gas_price >= fixed_min_gas_price
 
 **Type:** `array` of strings (enum)
 
-**Options:** `"ethermint"`, `"injective"`
+**Options:** `"ethermint"`, `"injective"`, `"cosmos_evm"`
 
 **Unique items only**
 
